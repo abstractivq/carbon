@@ -2,7 +2,7 @@
 
 <img src="desktop/icon.png" width="82" alt="">
 
-# carbon
+# carbon · Demo
 
 An infinite canvas for notes, sketches and connected ideas.<br>
 **Windows & Linux** · Works offline · No account required
@@ -12,6 +12,9 @@ An infinite canvas for notes, sketches and connected ideas.<br>
 [Russian README](README.ru.md)　·　[Release notes](https://github.com/abstractivq/carbon/releases)　·　[Report an issue](https://github.com/abstractivq/carbon/issues)
 
 </div>
+
+> [!NOTE]
+> **This is a demo release.** The shared online board library and plugin marketplace are not yet available. You can share boards and plugins as files. Board JSON files do not include attachments.
 
 ![Typeface design board with a graph, a creative brief and a checklist](docs/canvas.png)
 

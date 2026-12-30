@@ -2,7 +2,7 @@
 
 <img src="desktop/icon.png" width="82" alt="">
 
-# carbon
+# carbon · Демоверсия
 
 Бесконечный холст для заметок, рисунков и связанных идей.<br>
 **Windows и Linux** · Работает без интернета · Регистрация не нужна
@@ -12,6 +12,9 @@
 [English README](README.md)　·　[Все версии](https://github.com/abstractivq/carbon/releases)　·　[Сообщить об ошибке](https://github.com/abstractivq/carbon/issues)
 
 </div>
+
+> [!NOTE]
+> **Это демоверсия.** Общая онлайн-библиотека досок и маркет плагинов пока недоступны. Досками и плагинами можно обмениваться через файлы. Вложения в JSON доски не входят.
 
 ![Граф проекта шрифта, заметка и чеклист в carbon](docs/canvas.ru.png)
 
