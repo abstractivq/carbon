@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useRef, useState } from 'react';
 import { Check, GripVertical, Plus, X } from 'lucide-react';
 import type { ChecklistCardData, ChecklistItem } from '../types/board';
@@ -18,13 +19,13 @@ export function Checklist({ card: c, ed, field }: { card: ChecklistCardData; ed:
     const items = c.items.slice(),
       next = item();
     items.splice(index, 0, next);
-    change(items, 'Добавление пункта');
+    change(items, tr("Добавление пункта"));
     focus(next);
   }
   function remove(index: number) {
     change(
       c.items.filter((_, j) => j !== index),
-      'Удаление пункта',
+      tr("Удаление пункта"),
     );
   }
   function reorder() {
@@ -34,21 +35,21 @@ export function Checklist({ card: c, ed, field }: { card: ChecklistCardData; ed:
       const [moved] = items.splice(start.index, 1);
       const to = line > start.index ? line - 1 : line;
       items.splice(to, 0, moved);
-      if (to !== start.index) change(items, 'Перестановка пунктов');
+      if (to !== start.index) change(items, tr("Перестановка пунктов"));
     }
     drag.current = null;
     mark(-1);
   }
   return (
     <div className="hc-list" ref={list}>
-      {!c.items.length && <small>Пунктов нет. Добавь первую задачу</small>}
+      {!c.items.length && <small>{tr("Пунктов нет. Добавь первую задачу")}</small>}
       {c.items.map((i, n) => (
         <div key={i.id} className={'hc-item' + (line === n ? ' hc-before' : '')} data-row="">
           {!c.locked && (
             <button
               className="hc-grip"
-              title="Перетащить пункт"
-              aria-label="Перетащить пункт"
+              title={tr("Перетащить пункт")}
+              aria-label={tr("Перетащить пункт")}
               data-grip=""
               onPointerDown={(e) => {
                 if (e.button) return;
@@ -79,12 +80,12 @@ export function Checklist({ card: c, ed, field }: { card: ChecklistCardData; ed:
           )}
           <button
             disabled={c.locked}
-            aria-label={i.text || 'Отметить пункт'}
+            aria-label={i.text || tr("Отметить пункт")}
             aria-pressed={i.done}
             onClick={() =>
               change(
                 c.items.map((a) => (a.id === i.id ? { ...a, done: !a.done } : a)),
-                'Отметка пункта',
+                tr("Отметка пункта"),
               )
             }
           >
@@ -99,12 +100,12 @@ export function Checklist({ card: c, ed, field }: { card: ChecklistCardData; ed:
                 e.target.setSelectionRange(i.text.length, i.text.length);
                 e.target.scrollIntoView({ block: 'nearest' });
               }}
-              aria-label="Текст пункта"
+              aria-label={tr("Текст пункта")}
               value={i.text}
               onChange={(e) =>
                 change(
                   c.items.map((a) => (a.id === i.id ? { ...a, text: e.target.value } : a)),
-                  'Текст пункта',
+                  tr("Текст пункта"),
                   i.id,
                 )
               }
@@ -119,7 +120,7 @@ export function Checklist({ card: c, ed, field }: { card: ChecklistCardData; ed:
                   else
                     change(
                       c.items.map((a) => (a.id === i.id ? { ...a, text: original.current } : a)),
-                      'Текст пункта',
+                      tr("Текст пункта"),
                       i.id,
                     );
                   ed.edit();
@@ -137,11 +138,11 @@ export function Checklist({ card: c, ed, field }: { card: ChecklistCardData; ed:
             />
           ) : (
             <button className="hc-task" disabled={c.locked} onClick={() => focus(i)}>
-              {i.text || 'Новый пункт'}
+              {i.text || tr("Новый пункт")}
             </button>
           )}
           {!c.locked && (
-            <Icon className="hc-cut" title="Удалить пункт" onClick={() => remove(n)}>
+            <Icon className="hc-cut" title={tr("Удалить пункт")} onClick={() => remove(n)}>
               <X size={14} />
             </Icon>
           )}
@@ -153,7 +154,7 @@ export function Checklist({ card: c, ed, field }: { card: ChecklistCardData; ed:
           onClick={() => add(c.items.length)}
         >
           <Plus size={14} />
-          Добавить пункт
+          {tr("Добавить пункт")}
         </button>
       )}
     </div>

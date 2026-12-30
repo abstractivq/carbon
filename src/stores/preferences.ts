@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { create } from 'zustand';
 import type { BoardBackground, Profile } from '../types/board';
 import { ids, type Bindings } from '../lib/hotkeys';
@@ -67,7 +68,7 @@ export function checkPrefs(p: Preferences) {
       ([a, k]) => !ids.some((id) => id === a) || (k !== null && typeof k !== 'string'),
     )
   )
-    throw Error('Некорректные настройки');
+    throw Error(tr("Некорректные настройки"));
   return p;
 }
 function read() {
@@ -116,7 +117,7 @@ export function clearPreferences() {
   for (const name of [key, 'hc:magnet', 'hc:grid', 'hc:drawing:v1']) localStorage.removeItem(name);
 }
 export const useOverlay = create<{ profile: Profile; modal?: 'help' }>(() => ({
-  profile: { name: 'Аноним', avatarEmoji: '', createdAt: Date.now() },
+  profile: { name: tr("Аноним"), avatarEmoji: '', createdAt: Date.now() },
 }));
 export function showModal(modal?: 'help') {
   useOverlay.setState({ modal });

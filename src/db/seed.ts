@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { prefs } from '../stores/preferences';
 import { nanoid } from 'nanoid';
 import type { Board, TextCardData, ChecklistCardData } from '../types/board';
@@ -47,12 +48,12 @@ export async function createNumberedBoard(boards: Board[]) {
     const saved = (await db.meta.get(key))?.value;
     let last = typeof saved === 'number' ? saved : 0;
     for (const board of boards) {
-      const match = /^Доска\s+(\d+)$/i.exec(board.title.trim());
+      const match = /^(?:Доска|Board)\s+(\d+)$/i.exec(board.title.trim());
       if (match && Number.isSafeInteger(+match[1]) && +match[1] < Number.MAX_SAFE_INTEGER)
         last = Math.max(last, +match[1]);
     }
     const b = blank();
-    b.title = 'Доска ' + (last + 1);
+    b.title = (tr("Доска") + " ") + (last + 1);
     await db.boards.add(b);
     await db.meta.put({ key, value: last + 1 });
     return b;
@@ -61,7 +62,7 @@ export async function createNumberedBoard(boards: Board[]) {
 export function blank(): Board {
   return {
     id: id(),
-    title: 'Доска 1',
+    title: tr("Доска 1"),
     createdAt: Date.now(),
     updatedAt: Date.now(),
     camera: { x: 0, y: 0, zoom: 1 },
@@ -76,16 +77,16 @@ export async function seed() {
   await db.transaction('rw', db.boards, db.meta, async () => {
     if (await db.meta.get('seeded:v1')) return;
     const b = blank();
-    b.title = 'Мой холст';
+    b.title = tr("Мой холст");
     b.camera = { x: innerWidth / 2 + 40, y: innerHeight / 2 - 65, zoom: 0.84 };
     const list: ChecklistCardData = {
-      ...note(-100, 35, 2, 'yellow', 'С чего начать', '', 300, 225),
+      ...note(-100, 35, 2, 'yellow', tr("С чего начать"), '', 300, 225),
       type: 'checklist',
       items: [
-        'Создай заметку двойным кликом',
-        'Перетащи заметку за полоску',
-        'Нарисуй что-нибудь',
-        'Соедини две заметки стрелкой',
+        tr("Нажми N, чтобы создать заметку"),
+        tr("Перетащи заметку за полоску"),
+        tr("Нарисуй что-нибудь"),
+        tr("Соедини две заметки стрелкой"),
       ].map((text, i) => ({ text, id: id(), done: i % 2 === 0 })),
     };
     b.cards = [
@@ -94,23 +95,23 @@ export async function seed() {
         35,
         1,
         'violet',
-        'Привет 👋',
-        'Это твой бесконечный холст. Двигай заметку за полоску сверху, нажми на текст и пиши.',
+        tr("Привет 👋"),
+        tr("Это твой бесконечный холст. Двигай заметку за полоску сверху, нажми на текст и пиши."),
         300,
         170,
       ),
       list,
-      note(-102, -145, 3, 'orange', 'Быстрая мысль', 'Дважды кликни по тексту, чтобы его изменить.', 278),
-      note(202, -188, 4, 'green', 'Навигация', 'Зажми пробел и тяни мышью в любом месте.'),
-      note(225, 10, 5, 'cyan', 'Масштаб', 'Крути колесо, чтобы приблизить то, что под курсором.', 260, 178),
-      note(-418, 235, 6, 'lime', 'Идея', 'Потяни за любой угол, чтобы растянуть карточку.'),
+      note(-102, -145, 3, 'orange', tr("Быстрая мысль"), tr("Дважды кликни по тексту, чтобы его изменить."), 278),
+      note(202, -188, 4, 'green', tr("Навигация"), tr("Зажми пробел и тяни мышью в любом месте.")),
+      note(225, 10, 5, 'cyan', tr("Масштаб"), tr("Крути колесо, чтобы приблизить то, что под курсором."), 260, 178),
+      note(-418, 235, 6, 'lime', tr("Идея"), tr("Потяни за любой угол, чтобы растянуть карточку.")),
       note(
         -102,
         285,
         7,
         'red',
-        'На потом',
-        'Возвращайся сюда в любой момент. Холст запомнит, где ты остановился.',
+        tr("На потом"),
+        tr("Возвращайся сюда в любой момент. Холст запомнит, где ты остановился."),
         280,
         158,
       ),

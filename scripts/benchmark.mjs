@@ -23,15 +23,15 @@ try {
   await page.goto(server.resolvedUrls.local[0]);
   const button = name => page.getByRole('button', { name, exact: true });
   const title = 'Проверка 300 + 1000';
-  await button('Новый холст').click();
+  await button('New board').click();
   await page.locator('.hc-boardname').click({ button: 'right' });
   const chooser = page.waitForEvent('filechooser');
-  await page.getByRole('menuitem', { name: 'Импорт JSON' }).click();
+  await page.getByRole('menuitem', { name: 'Import JSON' }).click();
   await (await chooser).setFiles(file);
   await button(title).waitFor();
   await page.keyboard.press('Control+s');
   await page.waitForFunction(() => document.querySelector(".hc-boardname")?.dataset.saved === "true");
-  await page.getByRole('link', { name: 'На главную' }).click();
+  await page.getByRole('link', { name: 'Home' }).click();
   const tile = page.getByRole('link', { name: title });
   await tile.waitFor();
   const opening = await tile.evaluate(async el => {

@@ -1,3 +1,4 @@
+import { tr } from './i18n';
 import { useSkipHome } from './stores/plugins';
 import { useNewBoard } from './hooks/useNewBoard';
 import './styles/plugins.css';
@@ -24,8 +25,8 @@ function DirectBoard({ boards }: { boards: Board[] }) {
   }, [last]);
   if (last) return null;
   return <main className="hc-home ext-empty">
-    <button className="hc-primary" disabled={creating} onClick={add}>Новый холст</button>
-    <a href="#/plugins">Плагины</a>
+    <button className="hc-primary" disabled={creating} onClick={add}>{tr("Новый холст")}</button>
+    <a href="#/plugins">{tr("Плагины")}</a>
   </main>;
 }
 const GuideViewer = lazy(() => import('./pages/GuideViewer').then(m => ({ default: m.GuideViewer })));
@@ -37,7 +38,7 @@ export function App() {
   const overlay = useOverlay((s) => s.modal);
   const [trail, setTrail] = useState<string[]>([]);
   const [backupBack, rememberBackup] = useState('');
-  const [back, remember] = useState('');
+  const [back, remember] = useState<string>(history.state?.settingsBack || '');
   const [path, setPath] = useState(location.hash);
   const [modal, show] = useState<{ action: 'delete'; board: Board }>();
   const [error, setError] = useState('');
@@ -54,7 +55,10 @@ export function App() {
         return [...ids, from.slice(8)];
       });
       if (location.hash === '#/backup') rememberBackup(from);
-      if (location.hash === '#/settings' && from !== '#/backup') remember(from);
+      if (location.hash === '#/settings' && from !== '#/backup') {
+        remember(from);
+        history.replaceState({ settingsBack: from }, '');
+      }
       dismiss();
       flushPreviews();
       void save();
@@ -104,20 +108,20 @@ export function App() {
           <HomePage boards={boards} path={path} ask={ask} />
         )}
       </div>
-      {status === 'Не сохранено!' && (
+      {status === 'failed' && (
         <div role="alert" className="hc-toast">
-          Не удалось сохранить. Проверь место на диске. Повторю через 5 секунд.
+          {tr("Не удалось сохранить. Проверь место на диске. Повторю через 5 секунд.")}
         </div>
       )}
       {modal && (
-          <Dialog title={'Удалить доску «' + modal.board.title + '»?'} close={close}>
+          <Dialog title={tr("Удалить доску «") + modal.board.title + '»?'} close={close}>
             {guides.some((p) => p.sourceBoardId === modal.board.id) && (
-              <p>Доска опубликована в библиотеке. Публикация и комментарии тоже удалятся.</p>
+              <p>{tr("Доска опубликована в библиотеке. Публикация и комментарии тоже удалятся.")}</p>
             )}
-            <p>Карточки, рисунки и файлы внутри тоже удалятся. Это нельзя отменить.</p>
+            <p>{tr("Карточки, рисунки и файлы внутри тоже удалятся. Это нельзя отменить.")}</p>
             {error}
             <footer>
-              <button onClick={close}>Отмена</button>
+              <button onClick={close}>{tr("Отмена")}</button>
               <button
                 className="hc-danger"
                 onClick={async () => {
@@ -126,11 +130,11 @@ export function App() {
                     close();
                     if (board) location.hash = '/';
                   } catch {
-                    setError('Не удалось удалить доску');
+                    setError(tr("Не удалось удалить доску"));
                   }
                 }}
               >
-                Удалить
+                {tr("Удалить")}
               </button>
             </footer>
           </Dialog>

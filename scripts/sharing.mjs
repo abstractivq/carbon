@@ -18,16 +18,16 @@ try {
     p.on('pageerror', console.error);
   }
   await a.goto(url);
-  await click(a,'Новый холст');
-  await a.getByText('Доска 1', {exact:true}).first().click({button:'right'});
-  await click(a,'Опубликовать в библиотеке…');
-  await click(a,'Опубликовать');
-  await a.getByText('Опубликовано в библиотеке').first().waitFor();
+  await click(a,'New board');
+  await a.getByText('Board 1', {exact:true}).first().click({button:'right'});
+  await click(a,'Publish to library…');
+  await click(a,'Publish');
+  await a.getByText('Published to library').first().waitFor();
   await b.goto(url+'#/guides');
-  await click(b,'Доска 1');
-  await b.getByTitle('Меню публикации').click();
-  await click(b,'Создать копию в проектах');
-  await b.getByText(/Копия сохранена/).first().waitFor();
+  await click(b,'Board 1');
+  await b.getByTitle('Publication menu').click();
+  await click(b,'Copy to projects');
+  await b.getByText(/Copy saved/).first().waitFor();
   const [row] = await (await b.request.get(url+'api/boards/')).json();
   assert.equal(row.isMine,false);
   const bad = await b.request.post(url+"api/boards/", {headers:{Origin:url.slice(0,-1),"X-Notes-Market":"1"},data:{...row,sourceBoardId:"invalid",snapshot:{cards:[]}}});
@@ -35,14 +35,14 @@ try {
   const denied = await b.request.delete(url+'api/boards/'+row.id,{headers:{Origin:url.slice(0,-1),'X-Notes-Market':'1'}});
   assert.equal(denied.status(),403);
   await a.goto(url+'#/plugins');
-  await click(a,'Опубликовать');
+  await click(a,'Publish');
   await a.locator('input[type=file]').last().setInputFiles({name:'Test.js',mimeType:'text/javascript',buffer:Buffer.from('return {message:"OK"}')});
   await a.locator('form .hc-primary').click();
   await a.locator('.ext-row strong').first().waitFor();
   await b.goto(url+'#/plugins');
-  await click(b,'Установить');
+  await click(b,'Install');
   await b.locator('form .hc-primary').click();
-  await b.getByText('Установленные (1)').waitFor();
+  await b.getByText('Installed (1)').waitFor();
   console.log('Board copy, ownership and plugin install passed');
 } catch(e) {
   for (const p of [a,b]) console.log((await p.locator('body').innerText()).slice(0,350));

@@ -1,10 +1,11 @@
+import { tr } from '../i18n';
 import { create } from 'zustand';
 import type { Board } from '../types/board';
 import { db } from '../db/db';
-type Status = 'Сохраняю…' | 'Сохранено ✓' | 'Не сохранено!';
+type Status = 'saving' | 'saved' | 'failed';
 export const useBoards = create<{ boards: Board[]; status: Status }>(() => ({
   boards: [],
-  status: 'Сохранено ✓',
+  status: 'saved',
 }));
 import { renderBoardPreview } from '../lib/preview';
 const previews = new Map<string, number>();
@@ -38,7 +39,7 @@ export function update(b: Board, cameraOnly = false) {
   dirty.set(b.id, board);
   useBoards.setState((s) => ({
     boards: [board, ...s.boards.filter((a) => a.id !== b.id)],
-    status: 'Сохраняю…',
+    status: 'saving',
   }));
   clearTimeout(timer);
   timer = window.setTimeout(save, cameraOnly ? 300 : 400);
@@ -50,9 +51,9 @@ export async function save() {
   try {
     await db.boards.bulkPut(batch);
     for (const b of batch) if (dirty.get(b.id) === b) dirty.delete(b.id);
-    if (!dirty.size) useBoards.setState({ status: 'Сохранено ✓' });
+    if (!dirty.size) useBoards.setState({ status: 'saved' });
   } catch {
-    useBoards.setState({ status: 'Не сохранено!' });
+    useBoards.setState({ status: 'failed' });
     window.setTimeout(save, 5000);
   } finally {
     pending--;
@@ -72,11 +73,11 @@ export async function remove(id: string) {
     });
     useBoards.setState((s) => ({
       boards: s.boards.filter((b) => b.id !== id),
-      status: dirty.size ? s.status : 'Сохранено ✓',
+      status: dirty.size ? s.status : 'saved',
     }));
   } catch {
     if (old) dirty.set(id, old);
-    throw Error('Не удалось удалить доску');
+    throw Error(tr("Не удалось удалить доску"));
   }
 }
 document.addEventListener('visibilitychange', () => {

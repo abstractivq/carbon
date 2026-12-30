@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useRef, useLayoutEffect } from 'react';
 import { screenToWorld } from '../canvas/canvas-geometry';
 import { normalize, match, actions, type Action } from '../lib/hotkeys';
@@ -19,7 +20,7 @@ export function useCommands(ed: Editor, hold: (hand: boolean) => void) {
           if (image) {
             const blob = await entry.getType(image);
             void ed.attachments.add({
-              files: [new File([blob], 'Вставка.' + image.split('/')[1], { type: image })],
+              files: [new File([blob], tr("Вставка.") + image.split('/')[1], { type: image })],
             });
             return;
           }
@@ -27,7 +28,7 @@ export function useCommands(ed: Editor, hold: (hand: boolean) => void) {
         ed.paste(await navigator.clipboard.readText());
       } catch {
         if (ed.canPaste) ed.paste();
-        else ed.toast('Нет доступа к буферу обмена');
+        else ed.toast(tr("Нет доступа к буферу обмена"));
       }
     }
     function key(e: KeyboardEvent) {

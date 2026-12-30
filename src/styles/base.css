@@ -413,19 +413,19 @@ footer button {
     grid-template-columns: 1fr;
   }
 }
-.hc-home a[title='Настройки'],
-.hc-ui a[title='Настройки'] {
+.hc-home a[href="#/settings"],
+.hc-ui a[href="#/settings"] {
   width: 44px;
   height: 44px;
   border-radius: 11px;
   color: #ccc;
 }
-a[title='Настройки'] svg.lucide {
+a[href="#/settings"] svg.lucide {
   width: 25px;
   height: 25px;
   transition: rotate 0.35s var(--ease-out);
 }
-a[title='Настройки']:hover svg.lucide {
+a[href="#/settings"]:hover svg.lucide {
   rotate: 34deg;
 }
 .hc-preview img {

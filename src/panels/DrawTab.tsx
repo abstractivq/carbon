@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { usePrefs } from '../stores/preferences';
 import { keyName } from '../lib/hotkeys';
 import { useLayoutEffect, useRef, useState } from 'react';
@@ -62,7 +63,7 @@ export function DrawTab({ ed }: { ed: Editor }) {
     <>
       <div className="hc-row hc-brushes">
         <Icon
-          title={'Курсор ' + keyName('cursor', keys)}
+          title={(tr("Курсор") + " ") + keyName('cursor', keys)}
           aria-pressed={tool === 'cursor'}
           onClick={() => ed.activate('cursor')}
         >
@@ -88,7 +89,7 @@ export function DrawTab({ ed }: { ed: Editor }) {
       {tool === 'eraser' ? (
         <div className="hc-options">
           <Slider
-            label="Радиус ластика"
+            label={tr("Радиус ластика")}
             value={s.radius}
             unit=" px"
             min={4}
@@ -96,21 +97,21 @@ export function DrawTab({ ed }: { ed: Editor }) {
             change={(radius) => configure({ radius })}
             end={end}
           />
-          <p>Коснись линии или штриха, чтобы стереть целиком.</p>
+          <p>{tr("Коснись линии или штриха, чтобы стереть целиком.")}</p>
         </div>
       ) : (
         <>
           <div className="hc-row hc-brush-title">
             {names[brush]}
             <button onClick={() => ed.activate(brush)} disabled={tool === brush}>
-              {tool === brush ? 'Выбран' : 'Выбрать'}
+              {tool === brush ? tr("Выбран") : tr("Выбрать")}
             </button>
           </div>
           <div className="hc-inks">
             {palette.map((value) => (
               <button
                 key={value}
-                aria-label={'Цвет ' + value}
+                aria-label={(tr("Цвет") + " ") + value}
                 title={value}
                 aria-pressed={value === style.color}
                 style={{ background: value }}
@@ -119,24 +120,24 @@ export function DrawTab({ ed }: { ed: Editor }) {
             ))}
           </div>
           <div className="hc-row hc-recent">
-            <label title="Свой цвет">
+            <label title={tr("Свой цвет")}>
               <Palette size={15} />
               {style.color.toUpperCase()}
               <input
                 type="color"
-                aria-label="Свой цвет"
+                aria-label={tr("Свой цвет")}
                 value={style.color}
                 onChange={(e) => change({ color: e.target.value })}
                 onBlur={(e) => color(e.target.value)}
               />
             </label>
             {s.recent.map((v) => (
-              <button key={v} aria-label={'Недавний цвет ' + v} title={v} style={{ background: v }} onClick={() => color(v)} />
+              <button key={v} aria-label={(tr("Недавний цвет") + " ") + v} title={v} style={{ background: v }} onClick={() => color(v)} />
             ))}
           </div>
           <div className="hc-options hc-draw-settings">
             <Slider
-              label="Толщина"
+              label={tr("Толщина")}
               unit=" px"
               value={style.width}
               min={brush === 'marker' ? 2 : 1}
@@ -145,7 +146,7 @@ export function DrawTab({ ed }: { ed: Editor }) {
               end={end}
             />
             <Slider
-              label="Непрозрачность"
+              label={tr("Непрозрачность")}
               unit="%"
               value={style.opacity * 100}
               min={0}
@@ -154,7 +155,7 @@ export function DrawTab({ ed }: { ed: Editor }) {
               end={end}
             />
             <Slider
-              label="Плотность"
+              label={tr("Плотность")}
               unit="%"
               value={style.density * 100}
               min={0}
@@ -168,16 +169,16 @@ export function DrawTab({ ed }: { ed: Editor }) {
       )}
       <details className="hc-line-options">
         <summary>
-          Линии и стрелки · ПКМ <ChevronDown size={15} />
+          {tr("Линии и стрелки · ПКМ")} <ChevronDown size={15} />
         </summary>
-        <Toggle title="Стрелка на конце" on={line.arrow} toggle={() => changeLine({ arrow: !line.arrow })} />
+        <Toggle title={tr("Стрелка на конце")} on={line.arrow} toggle={() => changeLine({ arrow: !line.arrow })} />
         <div className="hc-options">
           <label className="hc-row">
-            Цвет линии
+            {tr("Цвет линии")}
             <input type="color" value={line.color} onChange={(e) => changeLine({ color: e.target.value })} />
           </label>
           <Slider
-            label="Толщина линии"
+            label={tr("Толщина линии")}
             value={line.width}
             min={0.5}
             max={6}
@@ -186,7 +187,7 @@ export function DrawTab({ ed }: { ed: Editor }) {
             end={end}
           />
           <Slider
-            label="Видимость"
+            label={tr("Видимость")}
             unit="%"
             value={line.opacity * 100}
             min={0}
@@ -196,9 +197,9 @@ export function DrawTab({ ed }: { ed: Editor }) {
           />
         </div>
       </details>
-      <Toggle title="Рисовать поверх карточек" on={s.over} toggle={() => configure({ over: !s.over })} />
+      <Toggle title={tr("Рисовать поверх карточек")} on={s.over} toggle={() => configure({ over: !s.over })} />
       <Toggle
-        title="Учитывать нажим пера"
+        title={tr("Учитывать нажим пера")}
         on={s.pressure}
         toggle={() => configure({ pressure: !s.pressure })}
       />

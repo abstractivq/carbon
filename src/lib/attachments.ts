@@ -1,3 +1,4 @@
+import { language, tr } from '../i18n';
 import { db } from '../db/db';
 import { id, note } from '../db/seed';
 import type { FileCardData, MediaCardData } from '../types/board';
@@ -7,9 +8,9 @@ export const mb = 1024 ** 2;
 export function bytes(n: number) {
   const unit = n >= 1024 * mb ? 3 : n >= mb ? 2 : n >= 1024 ? 1 : 0;
   return (
-    (n / 1024 ** unit).toLocaleString('ru', { maximumFractionDigits: 1 }) +
+    (n / 1024 ** unit).toLocaleString(language, { maximumFractionDigits: 1 }) +
     ' ' +
-    ['Б', 'КБ', 'МБ', 'ГБ'][unit]
+    [tr("Б"), tr("КБ"), tr("МБ"), tr("ГБ")][unit]
   );
 }
 export const thumbs = new Map<string, HTMLImageElement>();
@@ -82,7 +83,7 @@ export async function prepare(
   await db.blobs.add({ id: blobId, name, size, mime, blob: file, poster: info?.poster });
   const data = { blobId, name, mime };
   if (!info) {
-    if (!asFile && image) toast('Картинка не открылась, добавил как файл');
+    if (!asFile && image) toast(tr("Картинка не открылась, добавил как файл"));
     return { ...note(0, 0, 0, 'gray', '', '', 260, 96), type: 'file', ...data, size };
   }
   const { poster, ...dim } = info;
@@ -134,7 +135,7 @@ export async function fileAction(
           canvas.toBlob((b) => (b ? resolve(b) : reject())),
         );
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
-        toast('Картинка скопирована');
+        toast(tr("Картинка скопирована"));
       } else if (tab && canOpen(record.blob.type)) tab.location.replace(url);
       else {
         tab?.close();
@@ -148,6 +149,6 @@ export async function fileAction(
     }
   } catch {
     tab?.close();
-    toast(action === 'copy' ? 'Не удалось скопировать картинку' : 'Файл недоступен');
+    toast(action === 'copy' ? tr("Не удалось скопировать картинку") : tr("Файл недоступен"));
   }
 }

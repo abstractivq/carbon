@@ -1,3 +1,4 @@
+import { language, tr } from "./i18n";
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/inter';
 import './styles/tokens.css';
@@ -14,6 +15,7 @@ import { limitCamera } from './canvas/canvas-geometry';
 import { App } from './App';
 import './panels/dock.css';
 import './styles/preferences.css';
+document.documentElement.lang = language;
 const root = createRoot(document.getElementById('root')!);
 protectAttachments()
   .then(seed)
@@ -37,5 +39,5 @@ protectAttachments()
   })
   .catch((error) => {
     console.error(error);
-    root.render(<p>Не удалось открыть хранилище. Проверь доступ к данным сайта и обнови страницу.</p>);
+    root.render(<p>{tr("Не удалось открыть хранилище. Проверь доступ к данным сайта и обнови страницу.")}</p>);
   });

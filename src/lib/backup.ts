@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { db } from '../db/db';
 import { id } from '../db/seed';
 import { snapshot } from '../db/guides';
@@ -29,8 +30,8 @@ const format = 'spatial-notes-backup';
 async function settle() {
   flushPreviews();
   await save();
-  if (useBoards.getState().status !== 'Сохранено ✓')
-    throw Error('Закрой настройки и дождись сохранения доски.');
+  if (useBoards.getState().status !== 'saved')
+    throw Error(tr("Закрой настройки и дождись сохранения доски."));
 }
 export async function exportAllData() {
   await settle();
@@ -74,7 +75,7 @@ export async function exportAllData() {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 function check(ok: unknown): asserts ok {
-  if (!ok) throw Error('Некорректная резервная копия');
+  if (!ok) throw Error(tr("Некорректная резервная копия"));
 }
 const image = (s: string) =>
   typeof s === 'string' && (!s || /^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s));

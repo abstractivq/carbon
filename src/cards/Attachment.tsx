@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import {
   File,
@@ -71,7 +72,7 @@ function Media({ c }: { c: MediaCardData }) {
     return (
       <div className="hc-missing">
         <FileQuestion />
-        Файл недоступен
+        {tr("Файл недоступен")}
       </div>
     );
   const style = { objectFit: c.fit };
@@ -113,10 +114,10 @@ function Media({ c }: { c: MediaCardData }) {
         />
       )}
       {error ? (
-        <span className="hc-unplayable">Видео не поддерживается</span>
+        <span className="hc-unplayable">{tr("Видео не поддерживается")}</span>
       ) : (
         !started && (
-          <Icon title="Воспроизвести" className="hc-play" onClick={() => toggle()}>
+          <Icon title={tr("Воспроизвести")} className="hc-play" onClick={() => toggle()}>
             <Play fill="currentColor" />
           </Icon>
         )
@@ -130,8 +131,8 @@ export function AttachmentBody({ c, ed, field }: { c: Attachment; ed: Editor; fi
   const input = editing && (
     <input
       autoFocus
-      aria-label={c.type === 'file' ? 'Имя файла' : 'Подпись'}
-      placeholder="Подпись"
+      aria-label={c.type === 'file' ? tr("Имя файла") : tr("Подпись")}
+      placeholder={tr("Подпись")}
       maxLength={255}
       defaultValue={c.type === 'file' ? c.name : c.caption}
       onFocus={(e) => e.target.select()}
@@ -141,8 +142,8 @@ export function AttachmentBody({ c, ed, field }: { c: Attachment; ed: Editor; fi
       }}
       onBlur={(e) => {
         const v = e.target.value.trim();
-        if (c.type === 'file' && v && c.name !== v) ed.change({ ...c, name: v }, 'Имя файла');
-        if (c.type === 'media' && c.caption !== v) ed.change({ ...c, caption: v }, 'Подпись');
+        if (c.type === 'file' && v && c.name !== v) ed.change({ ...c, name: v }, tr("Имя файла"));
+        if (c.type === 'media' && c.caption !== v) ed.change({ ...c, caption: v }, tr("Подпись"));
         ed.edit();
       }}
     />
@@ -211,7 +212,7 @@ export function Lightbox({ card, close }: { card: MediaCardData; close: () => vo
       }}
     >
       {!src ? null : !src.url ? (
-        <p>Файл недоступен</p>
+        <p>{tr("Файл недоступен")}</p>
       ) : card.kind === 'image' ? (
         <img
           draggable={false}
@@ -239,7 +240,7 @@ export function Lightbox({ card, close }: { card: MediaCardData; close: () => vo
       <div className="hc-view-buttons">
         {card.kind === 'video' && (
           <Icon
-            title={muted ? 'Включить звук' : 'Выключить звук'}
+            title={muted ? tr("Включить звук") : tr("Выключить звук")}
             onClick={() => {
               if (movie.current) movie.current.muted = !muted;
             }}
@@ -247,7 +248,7 @@ export function Lightbox({ card, close }: { card: MediaCardData; close: () => vo
             {muted ? <VolumeX /> : <Volume2 />}
           </Icon>
         )}
-        <Icon title="Закрыть" onClick={close}>
+        <Icon title={tr("Закрыть")} onClick={close}>
           <X />
         </Icon>
       </div>

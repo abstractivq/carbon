@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { thumbs } from './attachments';
 import { drawInk } from '../canvas/paint';
 import { labelFont } from './labels';
@@ -203,6 +204,6 @@ export function renderBoardPreview(board: Board, width = 640, height = 400) {
     for (const c of cards.slice().sort(order)) drawCard(ctx, c, styles);
     return canvas.toDataURL();
   } catch (error) {
-    console.warn('Не удалось построить миниатюру', error);
+    console.warn(tr("Не удалось построить миниатюру"), error);
   }
 }

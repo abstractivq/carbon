@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { BookUp, BookMinus, X, SquarePen } from 'lucide-react';
 import { Dialog, Icon } from './UI';
@@ -9,19 +10,19 @@ export function PublishMenu({ board, details = false }: { board: Board; details?
     <>
       <button role="menuitem" onClick={() => present(board)}>
         <BookUp />
-        {pub ? 'Обновить публикацию' : 'Опубликовать в библиотеке…'}
+        {pub ? tr("Обновить публикацию") : tr("Опубликовать в библиотеке…")}
       </button>
       {pub && (
         <>
           {details && (
             <button role="menuitem" onClick={() => present(board, 'edit')}>
               <SquarePen />
-              Редактировать описание
+              {tr("Редактировать описание")}
             </button>
           )}
           <button role="menuitem" onClick={() => present(board, 'remove')}>
             <BookMinus />
-            Снять с публикации
+            {tr("Снять с публикации")}
           </button>
         </>
       )}
@@ -43,12 +44,12 @@ export function PublishDialog() {
   }
   const remove = mode === 'remove';
   const caption = remove
-    ? 'Снять с публикации'
+    ? tr("Снять с публикации")
     : mode === 'edit'
-      ? 'Сохранить'
+      ? tr("Сохранить")
       : p
-        ? 'Обновить публикацию'
-        : 'Опубликовать';
+        ? tr("Обновить публикацию")
+        : tr("Опубликовать");
   async function submit() {
     wait(true);
     try {
@@ -58,7 +59,7 @@ export function PublishDialog() {
       } else await publish(modal, title.trim(), description.trim(), collect());
       dismiss();
     } catch (e) {
-      fail(e instanceof Error ? e.message : 'Не удалось сохранить изменения');
+      fail(e instanceof Error ? e.message : tr("Не удалось сохранить изменения"));
       wait(false);
     }
   }
@@ -66,27 +67,27 @@ export function PublishDialog() {
     <Dialog
       title={
         remove
-          ? 'Убрать доску из библиотеки?'
+          ? tr("Убрать доску из библиотеки?")
           : p
-            ? caption === 'Сохранить'
-              ? 'Редактировать описание'
+            ? caption === tr("Сохранить")
+              ? tr("Редактировать описание")
               : caption
-            : 'Опубликовать доску'
+            : tr("Опубликовать доску")
       }
       close={() => {
         if (!busy) dismiss();
       }}
     >
       {remove ? (
-        <p>Доска «{p?.title}» и комментарии исчезнут. Исходная доска останется в проектах.</p>
+        <p>{tr("Доска «")}{p?.title}{tr("» и комментарии исчезнут. Исходная доска останется в проектах.")}</p>
       ) : (
         <div className="hc-publish">
           <label>
-            Название
+            {tr("Название")}
             <input autoFocus maxLength={100} value={title} onChange={(e) => name(e.target.value)} />
           </label>
           <label>
-            Описание <small>{description.length} / 300</small>
+            {tr("Описание")} <small>{description.length} / 300</small>
             <textarea
               maxLength={300}
               rows={3}
@@ -95,11 +96,11 @@ export function PublishDialog() {
             />
           </label>
           <label>
-            Теги <small>{tags.length} / 5</small>
+            {tr("Теги")} <small>{tags.length} / 5</small>
             <input
               value={tag}
               maxLength={16}
-              placeholder="Добавь тег и нажми Enter"
+              placeholder={tr("Добавь тег и нажми Enter")}
               disabled={tags.length >= 5}
               onChange={(e) => type(e.target.value)}
               onKeyDown={(e) => {
@@ -123,8 +124,7 @@ export function PublishDialog() {
           )}
           {mode !== 'edit' && (
             <p>
-              Доску увидят все пользователи сервера. Лимит 1 МБ, без файлов и медиа. После правок на холсте обнови публикацию
-              вручную.
+              {tr("Доску увидят все пользователи сервера. Лимит 1 МБ, без файлов и медиа. После правок на холсте обнови публикацию вручную.")}
             </p>
           )}
         </div>
@@ -132,7 +132,7 @@ export function PublishDialog() {
       {error && <p role="alert">{error}</p>}
       <footer>
         <button disabled={busy} onClick={dismiss}>
-          Отмена
+          {tr("Отмена")}
         </button>
         <button
           disabled={busy || (!remove && !title.trim())}
@@ -163,7 +163,7 @@ export function GuideFeedback() {
               {notice.label}
             </button>
           )}
-          <Icon title="Закрыть уведомление" onClick={() => useGuides.setState({ notice: undefined })}>
+          <Icon title={tr("Закрыть уведомление")} onClick={() => useGuides.setState({ notice: undefined })}>
             <X size={14} />
           </Icon>
         </div>

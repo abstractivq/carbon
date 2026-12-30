@@ -1,5 +1,5 @@
 set -eu
-runtime=$(command -v electron43 || command -v electron) || { echo 'Установи Electron 43'; exit 1; }
+runtime=$(command -v electron43 || command -v electron) || { echo 'Install Electron 43'; exit 1; }
 target="$HOME/.local/opt/carbon"
 apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 mkdir -p "$target" "$apps" "$HOME/.local/bin"

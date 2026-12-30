@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { removeTile } from './Guides';
 import { PublishMenu } from '../components/Publish';
 import { Guides, GuideGrid, count, guideCount } from './Guides';
@@ -45,7 +46,7 @@ const Preview = memo(function Preview({ board }: { board: Board }) {
     };
   }, [board]);
   const src = board.previewDataUrl || (loaded?.board === board && loaded.url) || renderBoardPreview(board);
-  return src ? <img src={src} alt="" draggable="false" /> : <span>Пустой холст</span>;
+  return src ? <img src={src} alt="" draggable="false" /> : <span>{tr("Пустой холст")}</span>;
 });
 
 export function HomePage({ boards, path, ask }: { boards: Board[]; path: string; ask: Ask }) {
@@ -80,7 +81,7 @@ export function HomePage({ boards, path, ask }: { boards: Board[]; path: string;
     <main className="hc-home" onClick={() => toggle('')}>
       <header>
         {guides || fav ? (
-          <a className="hc-return" href="#/" title="На главную" aria-label="На главную">
+          <a className="hc-return" href="#/" title={tr("На главную")} aria-label={tr("На главную")}>
             <House />
           </a>
         ) : (
@@ -89,7 +90,7 @@ export function HomePage({ boards, path, ask }: { boards: Board[]; path: string;
           </a>
         )}
         {!(guides || fav) && (
-          <a href="#/settings" title="Настройки" aria-label="Настройки">
+          <a href="#/settings" title={tr("Настройки")} aria-label={tr("Настройки")}>
             <Settings />
           </a>
         )}
@@ -99,19 +100,19 @@ export function HomePage({ boards, path, ask }: { boards: Board[]; path: string;
           <nav>
             <button className="hc-primary" disabled={creating} onClick={add}>
               <Plus />
-              Новый холст
+              {tr("Новый холст")}
             </button>
             <a href="#/guides">
               <BookOpen />
-              Библиотека
+              {tr("Библиотека")}
             </a>
             <a href="#/favorites">
               <Star />
-              Избранное
+              {tr("Избранное")}
             </a>
             <a href="#/plugins">
               <Puzzle />
-              Плагины
+              {tr("Плагины")}
             </a>
           </nav>
         )}
@@ -122,14 +123,14 @@ export function HomePage({ boards, path, ask }: { boards: Board[]; path: string;
             {fav && (
               <>
                 <div className="hc-library-head">
-                  <h1>Избранное</h1>
+                  <h1>{tr("Избранное")}</h1>
                   <a href="#/guides">
                     <BookOpen />
-                    Библиотека
+                    {tr("Библиотека")}
                   </a>
                 </div>
                 <p>
-                  {count(boards.filter((b) => b.isFavorite).length, ['доска', 'доски', 'досок'])} ·{' '}
+                  {count(boards.filter((b) => b.isFavorite).length, [tr("доска"), tr("доски"), tr("досок")])} ·{' '}
                   {guideCount(liked.length)}
                 </p>
               </>
@@ -140,19 +141,19 @@ export function HomePage({ boards, path, ask }: { boards: Board[]; path: string;
                   <Search />
                   <input
                     autoFocus
-                    aria-label="Поиск по доскам"
-                    placeholder="Поиск по доскам"
+                    aria-label={tr("Поиск по доскам")}
+                    placeholder={tr("Поиск по доскам")}
                     value={search}
                     onChange={(e) => find(e.target.value)}
                   />
-                  <Icon title="Закрыть поиск" onClick={closeSearch}>
+                  <Icon title={tr("Закрыть поиск")} onClick={closeSearch}>
                     <X />
                   </Icon>
                 </label>
               ) : (
                 <>
-                  {fav ? <h2>Мои доски</h2> : <h1>Мои проекты</h1>}
-                  <Icon title="Поиск по доскам" onClick={() => setSearching(true)}>
+                  {fav ? <h2>{tr("Мои доски")}</h2> : <h1>{tr("Мои проекты")}</h1>}
+                  <Icon title={tr("Поиск по доскам")} onClick={() => setSearching(true)}>
                     <Search />
                   </Icon>
                 </>
@@ -177,7 +178,7 @@ export function HomePage({ boards, path, ask }: { boards: Board[]; path: string;
                     <div className="hc-preview" style={background(b.background, 0.5)}>
                       <Preview board={b} />
                       {publications.some((p) => p.sourceBoardId === b.id) && (
-                        <span className="hc-badge">Опубликовано</span>
+                        <span className="hc-badge">{tr("Опубликовано")}</span>
                       )}
                     </div>
                     {renaming !== b.id && <strong title={b.title}>{b.title}</strong>}
@@ -192,7 +193,7 @@ export function HomePage({ boards, path, ask }: { boards: Board[]; path: string;
                   )}
                   <div className="hc-actions">
                     <Icon
-                      title="Меню доски"
+                      title={tr("Меню доски")}
                       aria-haspopup="menu"
                       aria-expanded={menu === b.id}
                       onClick={(e) => {
@@ -203,7 +204,7 @@ export function HomePage({ boards, path, ask }: { boards: Board[]; path: string;
                       <Ellipsis size={16} />
                     </Icon>
                     <Icon
-                      title={b.isFavorite ? 'Убрать из избранного' : 'В избранное'}
+                      title={b.isFavorite ? tr("Убрать из избранного") : tr("В избранное")}
                       aria-pressed={b.isFavorite}
                       onClick={(e) => removeTile(e.currentTarget, () => star(b))}
                     >
@@ -211,23 +212,23 @@ export function HomePage({ boards, path, ask }: { boards: Board[]; path: string;
                     </Icon>
                   </div>
                   {menu === b.id && (
-                    <Menu label="Меню доски">
+                    <Menu label={tr("Меню доски")}>
                       <button role="menuitem" onClick={() => rename(b.id)}>
                         <Pencil />
-                        Переименовать
+                        {tr("Переименовать")}
                       </button>
                       <PublishMenu board={b} />
                       <button role="menuitem" onClick={() => newBoard(b)}>
                         <CopyPlus />
-                        Дублировать
+                        {tr("Дублировать")}
                       </button>
                       <button role="menuitem" onClick={() => exportBoardJson(b)}>
                         <Download />
-                        Экспорт JSON
+                        {tr("Экспорт JSON")}
                       </button>
                       <button role="menuitem" className="hc-red" onClick={() => ask(b, 'delete')}>
                         <Trash2 />
-                        Удалить
+                        {tr("Удалить")}
                       </button>
                     </Menu>
                   )}
@@ -238,22 +239,22 @@ export function HomePage({ boards, path, ask }: { boards: Board[]; path: string;
               <div className={fav ? 'hc-none' : 'hc-empty'}>
                 {search ? (
                   <>
-                    Ничего не нашлось<button onClick={closeSearch}>Сбросить поиск</button>
+                    {tr("Ничего не нашлось")}<button onClick={closeSearch}>{tr("Сбросить поиск")}</button>
                   </>
                 ) : fav ? (
-                  'Отметь доску звёздочкой, чтобы она появилась здесь.'
+                  tr("Отметь доску звёздочкой, чтобы она появилась здесь.")
                 ) : (
-                  'Здесь появится твой первый холст.'
+                  tr("Здесь появится твой первый холст.")
                 )}
               </div>
             )}
             {fav && (
               <>
-                <h2 className="hc-liked">Из библиотеки</h2>
+                <h2 className="hc-liked">{tr("Из библиотеки")}</h2>
                 {liked.length ? (
                   <GuideGrid items={liked} />
                 ) : (
-                  <p className="hc-none">Нажми на звёздочку в публикации, чтобы сохранить её здесь.</p>
+                  <p className="hc-none">{tr("Нажми на звёздочку в публикации, чтобы сохранить её здесь.")}</p>
                 )}
               </>
             )}

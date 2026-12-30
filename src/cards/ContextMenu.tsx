@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { keyName } from '../lib/hotkeys';
 import { usePrefs } from '../stores/preferences';
 import { canOpen, fileAction } from '../lib/attachments';
@@ -51,7 +52,7 @@ export function ContextMenu({ ed, point }: { ed: Editor; point: Context }) {
     <div
       className="hc-menu hc-context"
       role="menu"
-      aria-label={card ? 'Действия с карточкой' : 'Действия на холсте'}
+      aria-label={card ? tr("Действия с карточкой") : tr("Действия на холсте")}
       ref={ref}
       onContextMenu={(e) => e.preventDefault()}
       onClick={ed.close}
@@ -63,13 +64,13 @@ export function ContextMenu({ ed, point }: { ed: Editor; point: Context }) {
               {card.type === 'media' && (
                 <button role="menuitem" onClick={() => ed.attachments.view(card)}>
                   <Maximize2 />
-                  Открыть
+                  {tr("Открыть")}
                 </button>
               )}
               {canOpen(card.mime) && (
                 <button role="menuitem" onClick={() => fileAction(card, 'tab', ed.toast)}>
                   <ExternalLink />
-                  Открыть в новой вкладке
+                  {tr("Открыть в новой вкладке")}
                 </button>
               )}
               {card.type === 'media' &&
@@ -78,12 +79,12 @@ export function ContextMenu({ ed, point }: { ed: Editor; point: Context }) {
                 typeof ClipboardItem !== 'undefined' && (
                   <button role="menuitem" onClick={() => fileAction(card, 'copy', ed.toast)}>
                     <Image />
-                    Скопировать картинку
+                    {tr("Скопировать картинку")}
                   </button>
                 )}
               <button role="menuitem" onClick={() => fileAction(card, 'download', ed.toast)}>
                 <Download />
-                Скачать
+                {tr("Скачать")}
               </button>
               <button
                 role="menuitem"
@@ -91,54 +92,54 @@ export function ContextMenu({ ed, point }: { ed: Editor; point: Context }) {
                 onClick={() => ed.attachments.pick(card.type, undefined, card)}
               >
                 <Replace />
-                Заменить файл…
+                {tr("Заменить файл…")}
               </button>
             </>
           )}
           {card.type === 'text' && (
             <button role="menuitem" disabled={card.locked} onClick={() => ed.requestLink(card)}>
               <Link2 />
-              {card.graphNode ? 'Добавить ветку' : 'Ссылка на доску'}
+              {card.graphNode ? tr("Добавить ветку") : tr("Ссылка на доску")}
             </button>
           )}
           <button role="menuitem" disabled={card.locked} onClick={() => ed.editCard(card)}>
             <Pencil />
             {card.type === 'checklist'
-              ? 'Добавить пункт'
+              ? tr("Добавить пункт")
               : card.type === 'file'
-                ? 'Переименовать'
+                ? tr("Переименовать")
                 : card.type === 'media'
-                  ? 'Подпись'
-                  : 'Редактировать'}
+                  ? tr("Подпись")
+                  : tr("Редактировать")}
           </button>
           <button role="menuitem" onClick={() => ed.insert(ed.selected, undefined, true)}>
             <CopyPlus />
-            Дублировать<kbd>{keyName('duplicate', keys)}</kbd>
+            {tr("Дублировать")}<kbd>{keyName('duplicate', keys)}</kbd>
           </button>
           <button role="menuitem" onClick={() => ed.copy()}>
             <Copy />
-            Копировать<kbd>{keyName('copy', keys)}</kbd>
+            {tr("Копировать")}<kbd>{keyName('copy', keys)}</kbd>
           </button>
           <hr />
           <button role="menuitem" disabled={locked} onClick={() => ed.layer(true)}>
             <ArrowUpToLine />
-            Наверх
+            {tr("Наверх")}
           </button>
           <button role="menuitem" disabled={locked} onClick={() => ed.layer(false)}>
             <ArrowDownToLine />
-            Вниз
+            {tr("Вниз")}
           </button>
           {!(card.type === 'text' && card.free) && (
             <button role="menuitem" disabled={locked} onClick={() => ed.toggle('collapsed')}>
               {ed.selected.every((c) => c.collapsed) ? (
                 <>
                   <ChevronDown />
-                  Развернуть
+                  {tr("Развернуть")}
                 </>
               ) : (
                 <>
                   <ChevronUp />
-                  Свернуть
+                  {tr("Свернуть")}
                 </>
               )}
             </button>
@@ -147,12 +148,12 @@ export function ContextMenu({ ed, point }: { ed: Editor; point: Context }) {
             {locked ? (
               <>
                 <LockOpen />
-                Разблокировать
+                {tr("Разблокировать")}
               </>
             ) : (
               <>
                 <Lock />
-                Заблокировать
+                {tr("Заблокировать")}
               </>
             )}
           </button>
@@ -160,65 +161,65 @@ export function ContextMenu({ ed, point }: { ed: Editor; point: Context }) {
             {ed.selected.every((c) => c.pinned) ? (
               <>
                 <PinOff />
-                Открепить
+                {tr("Открепить")}
               </>
             ) : (
               <>
                 <Pin />
-                Закрепить
+                {tr("Закрепить")}
               </>
             )}
           </button>
           <hr />
           <button role="menuitem" className="hc-red" disabled={locked} onClick={() => ed.remove()}>
             <Trash2 />
-            Удалить<kbd>{keyName('remove', keys)}</kbd>
+            {tr("Удалить")}<kbd>{keyName('remove', keys)}</kbd>
           </button>
         </>
       ) : (
         <>
           <button role="menuitem" onClick={() => ed.place(point.x, point.y)}>
             <Type />
-            Текст здесь
+            {tr("Текст здесь")}
           </button>
           <button role="menuitem" onClick={() => ed.requestLink(undefined, point)}>
             <Link2 />
-            Ссылка на доску
+            {tr("Ссылка на доску")}
           </button>
           <button role="menuitem" onClick={() => ed.add(false, point)}>
             <StickyNote />
-            Новая заметка здесь
+            {tr("Новая заметка здесь")}
           </button>
           <button role="menuitem" onClick={() => ed.add(true, point)}>
             <ListChecks />
-            Новый чеклист здесь
+            {tr("Новый чеклист здесь")}
           </button>
           <button role="menuitem" onClick={() => ed.attachments.pick('auto', point)}>
             <Paperclip />
-            Загрузить файл…
+            {tr("Загрузить файл…")}
           </button>
           <button role="menuitem" disabled={!ed.canPaste} onClick={() => ed.paste(undefined, point)}>
             <Clipboard />
-            Вставить<kbd>{keyName('paste', keys)}</kbd>
+            {tr("Вставить")}<kbd>{keyName('paste', keys)}</kbd>
           </button>
           <hr />
           <button role="menuitem" onClick={() => ed.zoom(0)}>
             <Scan />
-            Вписать всё в экран
+            {tr("Вписать всё в экран")}
           </button>
           <button role="menuitem" onClick={() => ed.zoom(1)}>
             <ZoomIn />
-            Масштаб 100%
+            {tr("Масштаб 100%")}
           </button>
           <button
             role="menuitem"
             onClick={() => {
               ed.expand(true);
-              ed.setTab('Вид');
+              ed.setTab("Вид");
             }}
           >
             <Settings2 />
-            Настройки фона
+            {tr("Настройки фона")}
           </button>
         </>
       )}

@@ -1,3 +1,4 @@
+import { language, tr } from '../i18n';
 import { prefs, usePrefs } from '../stores/preferences';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { liveQuery } from 'dexie';
@@ -47,19 +48,19 @@ function Comments({ p, close }: { p: Publication; close: () => void }) {
   return (
     <aside className="hc-comments">
       <div>
-        <h2>Комментарии ({items.length})</h2>
-        <Icon title="Закрыть комментарии" onClick={close}>
+        <h2>{tr("Комментарии (")}{items.length})</h2>
+        <Icon title={tr("Закрыть комментарии")} onClick={close}>
           <X />
         </Icon>
       </div>
       <div ref={feed} className="hc-feed">
-        {!items.length && <p>Комментариев пока нет. Будь первым.</p>}
+        {!items.length && <p>{tr("Комментариев пока нет. Будь первым.")}</p>}
         {items.map((c) => (
           <div key={c.id} className="hc-comment">
             <div>
               <Author value={c} />
               <time>
-                {new Date(c.createdAt).toLocaleString('ru', {
+                {new Date(c.createdAt).toLocaleString(language, {
                   day: 'numeric',
                   month: 'short',
                   hour: '2-digit',
@@ -67,7 +68,7 @@ function Comments({ p, close }: { p: Publication; close: () => void }) {
                 })}
               </time>
               {c.isMine && (
-                <Icon title="Удалить комментарий" onClick={() => changeComment(c, true).catch(failure)}>
+                <Icon title={tr("Удалить комментарий")} onClick={() => changeComment(c, true).catch(failure)}>
                   <Trash2 size={15} />
                 </Icon>
               )}
@@ -79,9 +80,9 @@ function Comments({ p, close }: { p: Publication; close: () => void }) {
       <div className="hc-reply">
         <textarea
           autoFocus
-          aria-label="Комментарий"
+          aria-label={tr("Комментарий")}
           rows={2}
-          placeholder="Написать комментарий…"
+          placeholder={tr("Написать комментарий…")}
           value={text}
           onChange={(e) => type(e.target.value)}
           onKeyDown={(e) => {
@@ -91,7 +92,7 @@ function Comments({ p, close }: { p: Publication; close: () => void }) {
             }
           }}
         />
-        <Icon title="Отправить" disabled={!text.trim() || busy} onClick={send}>
+        <Icon title={tr("Отправить")} disabled={!text.trim() || busy} onClick={send}>
           <Send />
         </Icon>
       </div>
@@ -205,12 +206,12 @@ export function GuideViewer({ p }: { p: Publication }) {
       <div className="hc-reader">
         <a href="#/guides">
           <ArrowLeft />
-          Библиотека
+          {tr("Библиотека")}
         </a>
         <strong>{p.title}</strong>
         <Author value={p} />
         <Icon
-          title="О публикации"
+          title={tr("О публикации")}
           onClick={(e) => {
             e.stopPropagation();
             toggle(menu === 'info' ? '' : 'info');
@@ -221,7 +222,7 @@ export function GuideViewer({ p }: { p: Publication }) {
 
         <PublicationStar p={p} />
         <Icon
-          title={count(p.commentsCount, ['комментарий', 'комментария', 'комментариев'])}
+          title={count(p.commentsCount, [tr("комментарий"), tr("комментария"), tr("комментариев")])}
           aria-pressed={drawer}
           onClick={() => open(!drawer)}
         >
@@ -230,7 +231,7 @@ export function GuideViewer({ p }: { p: Publication }) {
         </Icon>
         <Icon
           aria-expanded={menu === 'more'}
-          title="Меню публикации"
+          title={tr("Меню публикации")}
           onClick={(e) => {
             e.stopPropagation();
             toggle(menu === 'more' ? '' : 'more');
@@ -239,10 +240,10 @@ export function GuideViewer({ p }: { p: Publication }) {
           <Ellipsis />
         </Icon>
         {menu === 'more' && (
-          <Menu label="Меню публикации">
+          <Menu label={tr("Меню публикации")}>
             <button role="menuitem" onClick={() => copyGuide(p).catch(failure)}>
               <CopyPlus />
-              Создать копию в проектах
+              {tr("Создать копию в проектах")}
             </button>
             {source && <PublishMenu board={source} details />}
           </Menu>

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { resolveLink } from '../lib/boardLinks';
 import { useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type RefObject } from 'react';
 import { labelSize } from '../lib/labels';
@@ -19,7 +20,7 @@ export function LinkedText({ c, ed }: Props) {
         const caption = Object.hasOwn(c.captions ?? {}, label) ? c.captions?.[label] : undefined;
         if (!board)
           return (
-            <span key={i} title="Доска недоступна" className="hc-missing">
+            <span key={i} title={tr("Доска недоступна")} className="hc-missing">
               {caption ?? label}
             </span>
           );
@@ -29,7 +30,7 @@ export function LinkedText({ c, ed }: Props) {
             className="hc-board-link"
             aria-label={caption ?? board.title}
             href={'#/board/' + board.id}
-            title={'Открыть «' + board.title + '»'}
+            title={tr("Открыть «") + board.title + '»'}
             onDoubleClick={(e) => e.stopPropagation()}
           >
             {caption ?? board.title}
@@ -91,7 +92,7 @@ export function BoardInput({
       ed.choose([]);
       return;
     }
-    ed.change({ ...c, text: prefix + tail, links }, 'Ссылка на доску');
+    ed.change({ ...c, text: prefix + tail, links }, tr("Ссылка на доску"));
     setStart(-1);
     requestAnimationFrame(() => el.setSelectionRange(prefix.length, prefix.length));
   }
@@ -115,7 +116,7 @@ export function BoardInput({
               if (target) links[label] = target.id;
             }
             if (ed.caret?.id === c.id) ed.write(text, undefined, links);
-            else ed.change({ ...c, text, links }, 'Текст', (c.free ? 'free' : 'text') + c.id);
+            else ed.change({ ...c, text, links }, tr("Текст"), (c.free ? 'free' : 'text') + c.id);
           } else props.onChange?.(e);
           refresh(e.currentTarget);
         }}
@@ -146,7 +147,7 @@ export function BoardInput({
             className="hc-board-picker"
             style={pos}
             role="listbox"
-            aria-label="Ссылка на доску"
+            aria-label={tr("Ссылка на доску")}
             onPointerDown={(e) => {
               e.preventDefault();
               e.stopPropagation();
@@ -165,11 +166,11 @@ export function BoardInput({
                 >
                   <ArrowUpRight />
                   <span>{b.title}</span>
-                  <small>{b.cards.length} шт.</small>
+                  <small>{b.cards.length} {tr("шт.")}</small>
                 </button>
               ))
             ) : (
-              <p>{boards.length < 2 ? 'Сначала создай вторую доску' : 'Доска не найдена'}</p>
+              <p>{boards.length < 2 ? tr("Сначала создай вторую доску") : tr("Доска не найдена")}</p>
             )}
           </div>,
           document.body,

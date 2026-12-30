@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { graphMotion, isNode } from '../canvas/graphMotion';
 import { keyName } from '../lib/hotkeys';
 import { LinkDialog } from '../panels/GraphDialog';
@@ -225,7 +226,7 @@ export function BoardPage({ board: b, ask, previous }: { board: Board; ask: Ask;
     const c = d.card,
       cam = d.base.camera;
     if (c?.locked) {
-      ed.toast('Карточка заблокирована');
+      ed.toast(tr("Карточка заблокирована"));
       finish();
       return;
     }
@@ -336,7 +337,7 @@ export function BoardPage({ board: b, ask, previous }: { board: Board; ask: Ask;
         if (!pos || c.locked) return c;
         return { ...c, x: pos.x, y: pos.y, w: pos.w, h: pos.h, z: pos.z, updatedAt: pos.updatedAt };
       });
-      commit({ cards }, d.size ? 'Размер' : 'Перемещение', d.physics ? 'gesture-graph' : undefined);
+      commit({ cards }, d.size ? tr("Размер") : tr("Перемещение"), d.physics ? 'gesture-graph' : undefined);
       if (d.physics) {
         const simulate = d.physics;
         const start = performance.now();
@@ -346,7 +347,7 @@ export function BoardPage({ board: b, ask, previous }: { board: Board; ask: Ask;
           const state = simulate(expected, Math.max(1, now - last), true);
           last = now;
           expected = state.cards;
-          commit({ cards: expected }, 'Перемещение', 'gesture-graph');
+          commit({ cards: expected }, tr("Перемещение"), 'gesture-graph');
           if (state.moving && now - start < 2100) settling.current = requestAnimationFrame(settle);
           else {
             settling.current = 0;
@@ -417,9 +418,9 @@ export function BoardPage({ board: b, ask, previous }: { board: Board; ask: Ask;
           ed.tool === 'cursor' && <div className="hc-hint">
             {(['text', 'note', 'checklist', 'graph'] as const).map((action, i) => {
               const key = keyName(action, keys);
-              return key && <span key={action}><kbd>{key}</kbd> {['Текст', 'Заметка', 'Чеклист', 'Граф'][i]}</span>;
+              return key && <span key={action}><kbd>{key}</kbd> {[tr("Текст"), tr("Заметка"), tr("Чеклист"), tr("Граф")][i]}</span>;
             })}
-            <span><kbd>ПКМ</kbd> {ed.settings.line.arrow ? 'Стрелка' : 'Линия'}</span>
+            <span><kbd>{tr("ПКМ")}</kbd> {ed.settings.line.arrow ? tr("Стрелка") : tr("Линия")}</span>
           </div>}
       </div>
       {minimap && (
@@ -435,16 +436,16 @@ export function BoardPage({ board: b, ask, previous }: { board: Board; ask: Ask;
         <div className="hc-drop">
           <span>
             <FileUp size={18} />
-            Отпусти, чтобы добавить на холст
+            {tr("Отпусти, чтобы добавить на холст")}
           </span>
         </div>
       )}
       {viewer && <Lightbox card={viewer} close={() => view(undefined)} />}
       {warning && (
-        <Dialog title="Добавить большие файлы?" close={() => warn(undefined)}>
-          <p>Они займут {bytes(warning.files.reduce((n, f) => n + f.size, 0))} на этом устройстве.</p>
+        <Dialog title={tr("Добавить большие файлы?")} close={() => warn(undefined)}>
+          <p>{tr("Они займут")} {bytes(warning.files.reduce((n, f) => n + f.size, 0))} {tr("на этом устройстве.")}</p>
           <footer>
-            <button onClick={() => warn(undefined)}>Отмена</button>
+            <button onClick={() => warn(undefined)}>{tr("Отмена")}</button>
             <button
               className="hc-confirm"
               onClick={() => {
@@ -452,7 +453,7 @@ export function BoardPage({ board: b, ask, previous }: { board: Board; ask: Ask;
                 void add(warning, true);
               }}
             >
-              Добавить
+              {tr("Добавить")}
             </button>
           </footer>
         </Dialog>
@@ -460,7 +461,7 @@ export function BoardPage({ board: b, ask, previous }: { board: Board; ask: Ask;
       {ed.message && (
         <div role="status" className="hc-toast hc-notice">
           {ed.message.text}
-          {ed.message.action && <button onClick={ed.message.action}>Отменить</button>}
+          {ed.message.action && <button onClick={ed.message.action}>{tr("Отменить")}</button>}
         </div>
       )}
     </>

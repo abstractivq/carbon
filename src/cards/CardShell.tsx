@@ -1,3 +1,4 @@
+import { language, tr } from '../i18n';
 import { AttachmentBody } from './Attachment';
 import { canOpen, fileAction } from '../lib/attachments';
 import { Pin, Lock } from 'lucide-react';
@@ -21,7 +22,7 @@ export function CardShell({ card: c, z, ed }: { card: Card; z: number; ed: Edito
     autoFocus: true,
     value: key === 'title' && !attachment ? c.title : c.type === 'text' ? c.text : '',
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-      ed.change({ ...c, [key]: e.target.value }, key === 'title' ? 'Заголовок' : 'Текст', key + c.id),
+      ed.change({ ...c, [key]: e.target.value }, key === 'title' ? tr("Заголовок") : tr("Текст"), key + c.id),
     onBlur: () => ed.edit(),
   });
   const done = c.type === 'checklist' ? c.items.filter((i) => i.done).length : 0;
@@ -56,7 +57,7 @@ export function CardShell({ card: c, z, ed }: { card: Card; z: number; ed: Edito
           return;
         }
         if (c.locked) {
-          ed.toast('Карточка заблокирована');
+          ed.toast(tr("Карточка заблокирована"));
           return;
         }
         if (c.type === 'text') ed.expand(true);
@@ -81,8 +82,8 @@ export function CardShell({ card: c, z, ed }: { card: Card; z: number; ed: Edito
           {field === 'title' ? (
             <input
               {...props('title')}
-              aria-label="Заголовок"
-              placeholder="Название"
+              aria-label={tr("Заголовок")}
+              placeholder={tr("Название")}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') {
                   e.preventDefault();
@@ -91,11 +92,11 @@ export function CardShell({ card: c, z, ed }: { card: Card; z: number; ed: Edito
               }}
             />
           ) : (
-            <b>{c.title || <span>Название</span>}</b>
+            <b>{c.title || <span>{tr("Название")}</span>}</b>
           )}
           {c.type === 'checklist' && c.items.length > 0 && (
             <small className={done === c.items.length ? 'hc-done' : ''}>
-              {done === c.items.length ? 'Готово ✓' : done + '/' + c.items.length}
+              {done === c.items.length ? tr("Готово ✓") : done + '/' + c.items.length}
             </small>
           )}
           {c.pinned && <Pin size={14} />}
@@ -112,19 +113,19 @@ export function CardShell({ card: c, z, ed }: { card: Card; z: number; ed: Edito
               c={c}
               style={style}
               {...props('text')}
-              aria-label="Текст"
-              placeholder="Напиши что-нибудь…"
+              aria-label={tr("Текст")}
+              placeholder={tr("Напиши что-нибудь…")}
             />
           ) : (
             <div className="hc-copy" style={style}>
-              {c.text.includes('[[') ? <LinkedText ed={ed} c={c} /> : c.text || 'Напиши что-нибудь…'}
+              {c.text.includes('[[') ? <LinkedText ed={ed} c={c} /> : c.text || tr("Напиши что-нибудь…")}
             </div>
           )}
           <small>
             {new Date(c.createdAt)
-              .toLocaleDateString('ru', { day: 'numeric', month: 'short' })
+              .toLocaleDateString(language, { day: 'numeric', month: 'short' })
               .replace('.', '')}
-            {c.updatedAt - c.createdAt > 1000 && Date.now() - c.updatedAt < 60000 ? ' · изм. только что' : ''}
+            {c.updatedAt - c.createdAt > 1000 && Date.now() - c.updatedAt < 60000 ? (" " + tr("· изм. только что")) : ''}
           </small>
         </>
       )}

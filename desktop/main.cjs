@@ -60,6 +60,6 @@ async function start() {
 
 if (!app.requestSingleInstanceLock()) app.quit();
 else app.whenReady().then(start).catch(error => {
-  dialog.showErrorBox('carbon', 'Не удалось запустить приложение. ' + error.message);
+  dialog.showErrorBox('carbon', 'Could not start carbon. ' + error.message);
   app.quit();
 });

@@ -1,3 +1,4 @@
+import { localError, tr } from '../i18n';
 import { fit } from '../canvas/canvas-geometry';
 import { create } from 'zustand';
 import { liveQuery } from 'dexie';
@@ -15,13 +16,13 @@ export const useGuides = create<{ list: Publication[]; modal?: Modal; notice?: N
   list: [],
 }));
 let timer = 0;
-export function notify(text: string, action?: () => void, label = 'Отменить') {
+export function notify(text: string, action?: () => void, label = tr("Отменить")) {
   clearTimeout(timer);
   useGuides.setState({ notice: { text, action, label } });
   timer = window.setTimeout(() => useGuides.setState({ notice: undefined }), action ? 5000 : 3000);
 }
 export function failure() {
-  notify('Не удалось сохранить изменения. Проверь место на устройстве.');
+  notify(tr("Не удалось сохранить изменения. Проверь место на устройстве."));
 }
 const shared = () => db.publications.where('id').startsWith('shared-');
 async function request(method: string, key = '', body?: unknown) {
@@ -29,7 +30,7 @@ async function request(method: string, key = '', body?: unknown) {
     method, headers: { 'X-Notes-Market': '1' }, body: JSON.stringify(body),
   });
   const result = await res.json();
-  if (!res.ok) throw Error(String(result));
+  if (!res.ok) throw Error(localError(String(result)));
   return result;
 }
 let generation = 0;
@@ -50,13 +51,13 @@ export async function refreshGuides() {
           validateBoard(board);
           previewDataUrl = renderBoardPreview(board) || '';
         } catch { continue; }
-        await db.publications.put({ ...row, previewDataUrl, authorName: 'Аноним', authorAvatar: '',
+        await db.publications.put({ ...row, previewDataUrl, authorName: tr("Аноним"), authorAvatar: '',
           liked: old?.liked ?? false, savesCount: old?.savesCount ?? 0, commentsCount: old?.commentsCount ?? 0 });
       }
       await db.publications.bulkDelete([...previous.keys()]);
     });
   } catch {
-    if (location.hash.startsWith('#/guides')) notify('Библиотека недоступна. Показаны сохранённые данные');
+    if (location.hash.startsWith('#/guides')) notify(tr("Библиотека недоступна. Показаны сохранённые данные"));
   }
 }
 export async function connectGuides() {
@@ -76,7 +77,7 @@ export function dismiss() {
 }
 async function author() {
   const profile = (await db.meta.get('profile'))?.value as Profile | undefined;
-  return { authorName: profile?.name || 'Аноним', authorAvatar: profile?.avatarEmoji || '' };
+  return { authorName: profile?.name || tr("Аноним"), authorAvatar: profile?.avatarEmoji || '' };
 }
 export async function publish(
   { board, publication: p, mode }: Modal,
@@ -88,11 +89,11 @@ export async function publish(
     snapshot: mode === 'edit' && p ? p.snapshot : snapshot(board) });
   await refreshGuides();
   notify(
-    p ? 'Публикация обновлена' : 'Опубликовано в библиотеке',
+    p ? tr("Публикация обновлена") : tr("Опубликовано в библиотеке"),
     () => {
       location.hash = '#/guides';
     },
-    'В библиотеку',
+    tr("В библиотеку"),
   );
 }
 export async function removePublication(publicationId: string) {
@@ -108,7 +109,7 @@ export function like(p: Publication) {
     .update(p.id, { liked: !p.liked })
     .then(() => {
       if (p.liked)
-        notify('Публикация убрана из избранного', () => {
+        notify(tr("Публикация убрана из избранного"), () => {
           db.publications.update(p.id, { liked: true }).catch(failure);
         });
     })
@@ -123,7 +124,7 @@ export function star(board: Board) {
     }
   }
   mark(!board.isFavorite);
-  if (board.isFavorite) notify('Доска убрана из избранного', () => mark(true));
+  if (board.isFavorite) notify(tr("Доска убрана из избранного"), () => mark(true));
 }
 export async function copyGuide(p: Publication) {
   const board = { ...p.snapshot, id: p.id, title: p.title, isFavorite: false };
@@ -136,11 +137,11 @@ export async function copyGuide(p: Publication) {
       g.savesCount++;
     });
   notify(
-    'Копия сохранена в «Мои проекты»',
+    tr("Копия сохранена в «Мои проекты»"),
     () => {
       location.hash = '#/board/' + copy.id;
     },
-    'Открыть',
+    tr("Открыть"),
   );
 }
 export async function comment(publicationId: string, text: string) {
@@ -164,7 +165,7 @@ export async function changeComment(c: Comment, remove = false) {
     await db.publications.update(p.id, { commentsCount });
   });
   if (remove)
-    notify('Комментарий удалён', () => {
+    notify(tr("Комментарий удалён"), () => {
       changeComment(c).catch(failure);
     });
 }

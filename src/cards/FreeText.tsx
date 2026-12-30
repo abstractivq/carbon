@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useLayoutEffect, useRef } from 'react';
 import type { TextCardData } from '../types/board';
 import { BoardInput, LinkedText } from './BoardLinks';
@@ -58,13 +59,13 @@ export function FreeText({
           c={c}
           inputRef={ref}
           data-caret={draft ? '' : undefined}
-          aria-label="Текст на холсте"
+          aria-label={tr("Текст на холсте")}
           value={c.text}
           spellCheck={false}
           onChange={(e) =>
             draft
               ? ed.write(e.target.value)
-              : ed.change({ ...c, text: e.target.value }, 'Текст на холсте', 'free' + c.id)
+              : ed.change({ ...c, text: e.target.value }, tr("Текст на холсте"), 'free' + c.id)
           }
           onBlur={() => {
             if (draft) return ed.setCaret(undefined);

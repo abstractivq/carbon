@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { usePrefs } from '../stores/preferences';
 import { keyName } from '../lib/hotkeys';
 import { DrawTab } from './DrawTab';
@@ -18,10 +19,10 @@ import { Icon } from '../components/UI';
 import { Properties } from './CardTab';
 import { View } from './ViewTab';
 const tabs = [
-  ['Создать', PlusSquare],
-  ['Рисовать', PenLine],
-  ['Карточка', SlidersHorizontal],
-  ['Вид', Eye],
+  ["Создать", PlusSquare],
+  ["Рисовать", PenLine],
+  ["Карточка", SlidersHorizontal],
+  ["Вид", Eye],
 ] as const;
 export function ToolsPanel({ ed }: { ed: Editor }) {
   const keys = usePrefs((p) => p.hotkeys);
@@ -40,20 +41,20 @@ export function ToolsPanel({ ed }: { ed: Editor }) {
           }}
         />
         {tabs.map(([tab, I]) => (
-          <Icon key={tab} title={tab} aria-pressed={tab === ed.tab} onClick={() => show(tab)}>
+          <Icon key={tab} title={tr(tab)} aria-pressed={tab === ed.tab} onClick={() => show(tab)}>
             <I />
           </Icon>
         ))}
-        <Icon title="Свернуть панель" onClick={() => ed.expand(false)}>
+        <Icon title={tr("Свернуть панель")} onClick={() => ed.expand(false)}>
           <ChevronUp />
         </Icon>
       </div>
       <div key={ed.tab} className="hc-options-body">
-        {ed.tab === 'Создать' && (
+        {ed.tab === "Создать" && (
           <>
             <button className="hc-create" onClick={() => ed.add()}>
               <StickyNote />
-              Заметка<kbd>{keyName('note', keys)}</kbd>
+              {tr("Заметка")}<kbd>{keyName('note', keys)}</kbd>
             </button>
             <button
               className="hc-create"
@@ -61,25 +62,25 @@ export function ToolsPanel({ ed }: { ed: Editor }) {
               onClick={() => ed.activate(ed.tool === 'text' ? 'cursor' : 'text')}
             >
               <Type />
-              Текст на холсте<kbd>{keyName('text', keys)}</kbd>
+              {tr("Текст на холсте")}<kbd>{keyName('text', keys)}</kbd>
             </button>
             <button className="hc-create" onClick={() => ed.add(true)}>
               <ListChecks />
-              Чеклист<kbd>{keyName('checklist', keys)}</kbd>
+              {tr("Чеклист")}<kbd>{keyName('checklist', keys)}</kbd>
             </button>
             <button className="hc-create" onClick={() => ed.attachments.pick('media')}>
               <Images />
-              Медиа
+              {tr("Медиа")}
             </button>
             <button className="hc-create" onClick={() => ed.attachments.pick('file')}>
               <Paperclip />
-              Файл
+              {tr("Файл")}
             </button>
           </>
         )}
-        {ed.tab === 'Карточка' && <Properties ed={ed} />}
-        {ed.tab === 'Вид' && <View ed={ed} />}
-        {ed.tab === 'Рисовать' && <DrawTab ed={ed} />}
+        {ed.tab === "Карточка" && <Properties ed={ed} />}
+        {ed.tab === "Вид" && <View ed={ed} />}
+        {ed.tab === "Рисовать" && <DrawTab ed={ed} />}
       </div>
     </aside>
   );

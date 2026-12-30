@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useMemo, useState } from 'react';
 import type { Editor } from '../hooks/useEditor';
 import { contentBounds } from './canvas-geometry';
@@ -96,7 +97,7 @@ export function Minimap({ ed }: { ed: Editor }) {
       viewBox={'0 0 ' + width + ' ' + height}
       tabIndex={0}
       role="group"
-      aria-label="Мини-карта"
+      aria-label={tr("Мини-карта")}
       onKeyDown={(e) => {
         const directions: Record<string, number[]> = {
           ArrowLeft: [-1, 0],
@@ -120,7 +121,7 @@ export function Minimap({ ed }: { ed: Editor }) {
       }}
       onLostPointerCapture={() => lock(undefined)}
     >
-      <title>Мини-карта · Нажми или перетащи, чтобы переместиться</title>
+      <title>{tr("Мини-карта · Нажми или перетащи, чтобы переместиться")}</title>
       <g transform={'translate(' + map.dx + ' ' + map.dy + ') scale(' + map.k + ')'}>{drawing}</g>
       <rect
         x={map.dx + x * map.k}

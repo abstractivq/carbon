@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { screenToWorld } from '../canvas/canvas-geometry';
 import { prepare, mb, type Attachment } from '../lib/attachments';
@@ -21,7 +22,7 @@ export function useAttachments(
   }, []);
   async function add(batch: Batch, confirmed = false) {
     const files = batch.files.filter((f) => f.size < 200 * mb);
-    if (files.length < batch.files.length) toast('Файлы от 200 МБ не добавлены');
+    if (files.length < batch.files.length) toast(tr("Файлы от 200 МБ не добавлены"));
     if (!files.length) return;
     if (!confirmed && files.some((f) => f.size >= 50 * mb)) {
       warn({ ...batch, files });
@@ -34,7 +35,7 @@ export function useAttachments(
       try {
         added.push(await prepare(file, !!asFile, toast));
       } catch {
-        toast('Не удалось сохранить файл. Проверь свободное место');
+        toast(tr("Не удалось сохранить файл. Проверь свободное место"));
       }
       if (!mounted.current) return;
     }
@@ -66,7 +67,7 @@ export function useAttachments(
         opacity: old.opacity,
         pinned: old.pinned,
       };
-      history.commit({ cards: board.cards.map((c) => (c === old ? card : c)) }, 'Замена файла');
+      history.commit({ cards: board.cards.map((c) => (c === old ? card : c)) }, tr("Замена файла"));
       select([card.id]);
       return;
     }
@@ -90,7 +91,7 @@ export function useAttachments(
           c.y += 28;
         }
     });
-    history.commit({ cards: [...board.cards, ...added] }, 'Добавление файлов');
+    history.commit({ cards: [...board.cards, ...added] }, tr("Добавление файлов"));
     select(added.map((c) => c.id));
   }
   function pick(mode: 'media' | 'file' | 'auto' = 'auto', at?: Point, replace?: Attachment) {

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { checkBoard } from './boardFormat';
 export { validCards } from './boardFormat';
 import { limitCamera } from '../canvas/canvas-geometry';
@@ -26,7 +27,7 @@ export function cloneBoard(b: Board, duplicate = true) {
     ...b,
     id: id(),
     camera: limitCamera(b.camera),
-    title: b.title + (duplicate ? ' (копия)' : ''),
+    title: b.title + (duplicate ? (" " + tr("(копия)")) : ''),
     cards,
     createdAt: Date.now(),
     updatedAt: Date.now(),

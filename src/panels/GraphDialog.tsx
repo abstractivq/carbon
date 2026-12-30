@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Dialog } from '../components/UI';
 import { useBoards } from '../stores/boardStore';
@@ -9,22 +10,22 @@ export function GraphDialog({ ed, close }: { ed: Editor; close: () => void }) {
   const [selected, select] = useState<string[]>([]);
   const targets = boards.filter(b => selected.includes(b.id));
   return (
-    <Dialog title="Добавить узлы графа" close={close}>
+    <Dialog title={tr("Добавить узлы графа")} close={close}>
       <div className="hc-graph-choices">
         {boards.map(b => (
           <label key={b.id}>
             <input type="checkbox" checked={selected.includes(b.id)}
               onChange={e => select(e.target.checked ? [...selected, b.id] : selected.filter(id => id !== b.id))} />
-            {b.title}{b.id === ed.b.id && ' (текущая)'}
+            {b.title}{b.id === ed.b.id && (" " + tr("(текущая)"))}
           </label>
         ))}
       </div>
       <footer>
-        <button onClick={close}>Отмена</button>
+        <button onClick={close}>{tr("Отмена")}</button>
         <button className="hc-primary" disabled={!targets.length} onClick={() => {
           ed.addGraph(targets);
           close();
-        }}>Вставить{targets.length > 1 ? ' (' + targets.length + ')' : ''}</button>
+        }}>{tr("Вставить")}{targets.length > 1 ? ' (' + targets.length + ')' : ''}</button>
       </footer>
     </Dialog>
   );
@@ -54,13 +55,13 @@ export function LinkDialog({ ed, link }: { ed: Editor; link: NonNullable<Editor[
   const targets = boards.filter(b => !excluded.has(b.id) &&
     b.title.toLowerCase().includes(query.trim().toLowerCase()));
   return (
-    <Dialog title={source?.graphNode ? 'Добавить ветку' : 'Ссылка на доску'} close={close}>
+    <Dialog title={source?.graphNode ? tr("Добавить ветку") : tr("Ссылка на доску")} close={close}>
       <div className="hc-link-form">
         {!source?.graphNode && (
-          <input aria-label="Текст ссылки" placeholder="Текст ссылки (по умолчанию название доски)"
+          <input aria-label={tr("Текст ссылки")} placeholder={tr("Текст ссылки (по умолчанию название доски)")}
             value={caption} onChange={e => rename(e.target.value)} />
         )}
-        <input autoFocus aria-label="Поиск по доскам" placeholder="Поиск по доскам" value={query}
+        <input autoFocus aria-label={tr("Поиск по доскам")} placeholder={tr("Поиск по доскам")} value={query}
           onChange={e => search(e.target.value)}
           onKeyDown={e => {
             if (e.key === 'Enter' && targets.length && !e.nativeEvent.isComposing)
@@ -70,10 +71,10 @@ export function LinkDialog({ ed, link }: { ed: Editor; link: NonNullable<Editor[
           {targets.map(b => (
             <button key={b.id} onClick={() => ed.insertLink(b, caption)}>{b.title}</button>
           ))}
-          {!targets.length && <p>{boards.length < 2 ? 'Сначала создай ещё одну доску.' : 'Нет подходящих досок'}</p>}
+          {!targets.length && <p>{boards.length < 2 ? tr("Сначала создай ещё одну доску.") : tr("Нет подходящих досок")}</p>}
         </div>
       </div>
-      <footer><button onClick={close}>Отмена</button></footer>
+      <footer><button onClick={close}>{tr("Отмена")}</button></footer>
     </Dialog>
   );
 }
@@ -88,8 +89,8 @@ export function Backlinks({ current, close }: { current: string; close: () => vo
     return false;
   }));
   return (
-    <Dialog title="Обратные ссылки" close={close}>
-      <p>{sources.length ? 'На эту доску ссылаются' : 'На эту доску пока нет ссылок.'}</p>
+    <Dialog title={tr("Обратные ссылки")} close={close}>
+      <p>{sources.length ? tr("На эту доску ссылаются") : tr("На эту доску пока нет ссылок.")}</p>
       <div className="hc-link-form">
         <div className="hc-graph-choices">
           {sources.map(board => (
@@ -99,7 +100,7 @@ export function Backlinks({ current, close }: { current: string; close: () => vo
           ))}
         </div>
       </div>
-      <footer><button onClick={close}>Закрыть</button></footer>
+      <footer><button onClick={close}>{tr("Закрыть")}</button></footer>
     </Dialog>
   );
 }

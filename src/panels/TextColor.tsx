@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useLayoutEffect, useRef } from 'react';
 import iro from '@jaames/iro';
 import type { Editor } from '../hooks/useEditor';
@@ -10,7 +11,7 @@ export function TextColor({ ed, card }: { ed: Editor; card: TextCardData }) {
     ? getComputedStyle(document.documentElement).getPropertyValue('--card-' + card.color).trim()
     : '#eeeeee';
   const hex = card.textColor ?? fallback;
-  const change = (textColor: string) => ed.patch({ textColor }, 'Цвет текста', 'gesture-rgb-' + card.id);
+  const change = (textColor: string) => ed.patch({ textColor }, tr("Цвет текста"), 'gesture-rgb-' + card.id);
   const events = useRef({ change, end: ed.history.endGroup });
   useLayoutEffect(() => { events.current = { change, end: ed.history.endGroup }; });
   useLayoutEffect(() => {
@@ -34,7 +35,7 @@ export function TextColor({ ed, card }: { ed: Editor; card: TextCardData }) {
   }, [hex]);
   return (
     <div className="hc-rgb">
-      <div ref={host} aria-label="Цветовой круг" role="group" />
+      <div ref={host} aria-label={tr("Цветовой круг")} role="group" />
       <div>
         {['R', 'G', 'B'].map((key, i) => {
           const pos = 1 + i * 2;
@@ -49,7 +50,7 @@ export function TextColor({ ed, card }: { ed: Editor; card: TextCardData }) {
               }} />
           </label>;
         })}
-        <button type="button" onClick={() => ed.patch({ textColor: undefined, ...(card.free ? { tinted: false } : {}) }, 'Сброс цвета')}>Сбросить</button>
+        <button type="button" onClick={() => ed.patch({ textColor: undefined, ...(card.free ? { tinted: false } : {}) }, tr("Сброс цвета"))}>{tr("Сбросить")}</button>
       </div>
     </div>
   );

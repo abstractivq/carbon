@@ -1,3 +1,4 @@
+import { language, tr } from '../i18n';
 import { importBoardJson } from '../lib/export';
 import { useEffect, useState, useRef } from 'react';
 import { Search, MessageCircle, CopyPlus, Star, X, Check, ChevronDown } from 'lucide-react';
@@ -6,10 +7,10 @@ import { Menu, Icon } from '../components/UI';
 import type { Publication } from '../types/board';
 
 export function count(n: number, forms: string[]) {
-  const form = new Intl.PluralRules('ru').select(n);
+  const form = new Intl.PluralRules(language).select(n);
   return n + ' ' + forms[form === 'one' ? 0 : form === 'few' ? 1 : 2];
 }
-export const guideCount = (n: number) => count(n, ['публикация', 'публикации', 'публикаций']);
+export const guideCount = (n: number) => count(n, [tr("публикация"), tr("публикации"), tr("публикаций")]);
 export function Author({ value }: { value: { authorName: string; authorAvatar: string } }) {
   return (
     <span className="hc-author">
@@ -42,7 +43,7 @@ export function PublicationStar({ p }: { p: Publication }) {
     <Icon
       className="hc-star"
       aria-pressed={p.liked}
-      title={p.liked ? 'Убрать публикацию из избранного' : 'В избранное'}
+      title={p.liked ? tr("Убрать публикацию из избранного") : tr("В избранное")}
       onClick={(e) => removeTile(e.currentTarget, () => like(p))}
     >
       <Star fill={p.liked ? 'currentColor' : 'none'} />
@@ -56,17 +57,17 @@ export function GuideGrid({ items }: { items: Publication[] }) {
         <article key={p.id} className="hc-publication">
           <a href={'#/guides/' + p.id} aria-label={p.title}>
             <div className="hc-preview">
-              {p.previewDataUrl ? <img alt="" src={p.previewDataUrl} /> : <span>Пустой холст</span>}
+              {p.previewDataUrl ? <img alt="" src={p.previewDataUrl} /> : <span>{tr("Пустой холст")}</span>}
             </div>
             <strong title={p.title}>{p.title}</strong>
           </a>
-          {p.isMine && <span className="hc-badge">Твоя</span>}
+          {p.isMine && <span className="hc-badge">{tr("Твоя")}</span>}
           <PublicationStar p={p} />
           <div className="hc-meta">
             <Author value={p} />
             <time>
               {new Date(p.publishedAt)
-                .toLocaleDateString('ru', { day: 'numeric', month: 'short' })
+                .toLocaleDateString(language, { day: 'numeric', month: 'short' })
                 .replace('.', '')}
             </time>
             <CopyPlus size={14} />
@@ -79,7 +80,7 @@ export function GuideGrid({ items }: { items: Publication[] }) {
     </div>
   );
 }
-const sorts = { popular: 'Популярные', recent: 'Новые', name: 'По названию' };
+const sorts = { popular: tr("Популярные"), recent: tr("Новые"), name: tr("По названию") };
 function Sort({ value, choose }: { value: keyof typeof sorts; choose: (s: keyof typeof sorts) => void }) {
   const [open, show] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -102,12 +103,12 @@ function Sort({ value, choose }: { value: keyof typeof sorts; choose: (s: keyof 
         if (e.key === 'Escape') show(false);
       }}
     >
-      <button title="Сортировка" aria-haspopup="menu" aria-expanded={open} onClick={() => show(!open)}>
+      <button title={tr("Сортировка")} aria-haspopup="menu" aria-expanded={open} onClick={() => show(!open)}>
         {sorts[value]}
         <ChevronDown size={15} />
       </button>
       {open && (
-        <Menu label="Сортировка">
+        <Menu label={tr("Сортировка")}>
           {(Object.keys(sorts) as (keyof typeof sorts)[]).map((k) => (
             <button
               key={k}
@@ -145,29 +146,29 @@ export function Guides() {
         ? score(b) - score(a)
         : order === 'recent'
           ? b.publishedAt - a.publishedAt
-          : a.title.localeCompare(b.title, 'ru'),
+          : a.title.localeCompare(b.title, language),
     );
   return (
     <section>
       <div className="hc-library-head">
-        <h1>Библиотека</h1>
+        <h1>{tr("Библиотека")}</h1>
         <a href="#/favorites">
           <Star />
-          Избранное
+          {tr("Избранное")}
         </a>
       </div>
-      <button className="pref-action" onClick={() => importBoardJson(() => notify('Не удалось открыть доску'))}>Импорт доски из JSON</button>
+      <button className="pref-action" onClick={() => importBoardJson(() => notify(tr("Не удалось открыть доску")))}>{tr("Импорт доски из JSON")}</button>
       <div className="hc-filters">
         <label>
           <Search />
           <input
-            placeholder="Поиск по названию…"
-            aria-label="Поиск по библиотеке"
+            placeholder={tr("Поиск по названию…")}
+            aria-label={tr("Поиск по библиотеке")}
             value={query}
             onChange={(e) => input(e.target.value)}
           />
           {query && (
-            <Icon title="Очистить" onClick={() => input('')}>
+            <Icon title={tr("Очистить")} onClick={() => input('')}>
               <X />
             </Icon>
           )}
@@ -180,10 +181,10 @@ export function Guides() {
         <p className="hc-none">
           {search ? (
             <>
-              Ничего не нашлось по «{query}» <button onClick={() => input('')}>Сбросить</button>
+              {tr("Ничего не нашлось по «")}{query}» <button onClick={() => input('')}>{tr("Сбросить")}</button>
             </>
           ) : (
-            'Публикаций пока нет. Опубликуй свою доску.'
+            tr("Публикаций пока нет. Опубликуй свою доску.")
           )}
         </p>
       )}

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { isNode } from '../canvas/graphMotion';
 import { asNode, node, branch } from '../lib/graph';
 import { usePrefs, changePrefs } from '../stores/preferences';
@@ -12,7 +13,7 @@ import { copyCard, validCards } from '../lib/export';
 import { order } from '../lib/appearance';
 import { update } from '../stores/boardStore';
 import { screenToWorld, zoomAt, fit } from '../canvas/canvas-geometry';
-export type Tab = 'Создать' | 'Рисовать' | 'Карточка' | 'Вид';
+export type Tab = "Создать" | "Рисовать" | "Карточка" | "Вид";
 export type Context = { x: number; y: number; card?: Card };
 export type Editor = ReturnType<typeof useEditor>;
 type Patch = Partial<Omit<TextCardData, 'type' | 'id'>>;
@@ -25,8 +26,8 @@ export function useEditor(b: Board, readOnly = false) {
   function activate(tool: Tool) {
     setCaret(undefined);
     drawing.setTool(tool);
-    if (tool !== 'cursor' && tool !== 'text') setTab('Рисовать');
-    if (tool === 'text') setTab('Создать');
+    if (tool !== 'cursor' && tool !== 'text') setTab("Рисовать");
+    if (tool === 'text') setTab("Создать");
     close();
   }
   function place(x: number, y: number, initial = '') {
@@ -46,7 +47,7 @@ export function useEditor(b: Board, readOnly = false) {
     const c = links && /^\[\[[^\]\n]+\]\]$/.test(text) ? asNode(label, start.x, start.y) : label;
     activate('cursor');
     choose([c.id], 'text');
-    commit({ cards: [...board.cards, c] }, 'Текст на холсте', 'free' + c.id);
+    commit({ cards: [...board.cards, c] }, tr("Текст на холсте"), 'free' + c.id);
   }
   const history = useHistory(b.id);
   const { commit, current, endGroup } = history;
@@ -54,7 +55,7 @@ export function useEditor(b: Board, readOnly = false) {
     [field, setField] = useState('');
   const [menu, open] = useState(''),
     [context, popup] = useState<Context>();
-  const [tab, setTab] = useState<Tab>('Создать'),
+  const [tab, setTab] = useState<Tab>("Создать"),
     [panel, expand] = useState(false);
   const magnet = usePrefs((p) => p.magnet),
     grid = usePrefs((p) => p.grid);
@@ -80,8 +81,8 @@ export function useEditor(b: Board, readOnly = false) {
     select(next);
     edit(f);
     if (drawing.tool !== 'cursor' && drawing.tool !== 'text' && !f) return;
-    if (next.length) setTab('Карточка');
-    else if (tab === 'Карточка') setTab('Создать');
+    if (next.length) setTab("Карточка");
+    else if (tab === "Карточка") setTab("Создать");
   }
   const selected = b.cards.filter((c) => ids.includes(c.id));
   const renderCamera = useRef<(board: Board) => boolean>(() => false);
@@ -200,7 +201,7 @@ export function useEditor(b: Board, readOnly = false) {
     const input = document.activeElement;
     const editing = input instanceof HTMLTextAreaElement && input.closest('[data-card]');
     const source = card ?? (!point && selected.length === 1 && selected[0].type === 'text' ? selected[0] : undefined);
-    if (source?.locked) return toast('Карточка заблокирована');
+    if (source?.locked) return toast(tr("Карточка заблокирована"));
     const inText = editing && source && editing.getAttribute('data-card') === source.id;
     const start = inText ? input.selectionStart : source?.text.length ?? 0;
     const end = inText ? input.selectionEnd : start;
@@ -219,7 +220,7 @@ export function useEditor(b: Board, readOnly = false) {
       const child = node(target, source.x + source.w / 2 + 245, source.y + 10, top(board.cards));
       while (board.cards.some(c => Math.abs(c.x - child.x) < 185 && Math.abs(c.y - child.y) < 60))
         child.y += 85;
-      commit({ cards: [...board.cards, child], lines: [...board.lines, branch(source, child)] }, 'Ветка графа');
+      commit({ cards: [...board.cards, child], lines: [...board.lines, branch(source, child)] }, tr("Ветка графа"));
       return;
     }
     const card = source ?? draft(at);
@@ -232,8 +233,8 @@ export function useEditor(b: Board, readOnly = false) {
     const text = prefix + space + '[[' + key + ']]' + card.text.slice(end);
     const next = { ...card, text, links: { ...links, [key]: target.id },
       captions: caption ? { ...captions, [key]: caption } : captions };
-    if (source) change(next, 'Ссылка на доску');
-    else commit({ cards: [...board.cards, asNode(next, at.x, at.y)] }, 'Ссылка на доску');
+    if (source) change(next, tr("Ссылка на доску"));
+    else commit({ cards: [...board.cards, asNode(next, at.x, at.y)] }, tr("Ссылка на доску"));
   }
   function addGraph(targets: Board[]) {
     if (!targets.length) return;
@@ -256,7 +257,7 @@ export function useEditor(b: Board, readOnly = false) {
     activate('cursor');
     expand(false);
     choose(insertedIds(nodes));
-    commit({ cards: [...board.cards, ...nodes] }, nodes.length === 1 ? 'Узел графа' : 'Узлы графа');
+    commit({ cards: [...board.cards, ...nodes] }, nodes.length === 1 ? tr("Узел графа") : tr("Узлы графа"));
   }
   function add(check = false, at?: Context, text = '', tasks?: string[]) {
     activate('cursor');
@@ -269,7 +270,7 @@ export function useEditor(b: Board, readOnly = false) {
       p.y - h / 2,
       top(board.cards),
       'gray',
-      check ? 'Список задач' : '',
+      check ? tr("Список задач") : '',
       text,
       w,
       h,
@@ -284,7 +285,7 @@ export function useEditor(b: Board, readOnly = false) {
     }
     const first = item();
     const card: Card = check ? { ...c, type: 'checklist', items: tasks?.map(text => ({ ...item(), text })) ?? [first] } : c;
-    commit({ cards: [...board.cards, card] }, check ? 'Новый чеклист' : 'Новая заметка');
+    commit({ cards: [...board.cards, card] }, check ? tr("Новый чеклист") : tr("Новая заметка"));
     choose([c.id], tasks ? '' : check ? first.id : text ? '' : 'text');
     close();
   }
@@ -298,9 +299,9 @@ export function useEditor(b: Board, readOnly = false) {
       return { ...(next.type === 'text' && next.free ? labelSize(next) : next), updatedAt: Date.now() };
     });
     if (changed) commit({ cards }, label, key);
-    else if (target.length) toast('Карточка заблокирована');
+    else if (target.length) toast(tr("Карточка заблокирована"));
   }
-  function patch(values: Patch, label = 'Оформление', key?: string) {
+  function patch(values: Patch, label = tr("Оформление"), key?: string) {
     modify(ids, (c) => ({ ...c, ...values }), label, key);
   }
   function change(c: Card, label: string, key?: string) {
@@ -310,7 +311,7 @@ export function useEditor(b: Board, readOnly = false) {
     const board = current(),
       deleted = board.cards.filter((c) => target.includes(c.id) && !c.locked);
     if (!deleted.length) {
-      if (target.length) toast('Карточка заблокирована');
+      if (target.length) toast(tr("Карточка заблокирована"));
       return;
     }
     const gone = new Set(deleted.map((c) => c.id));
@@ -319,12 +320,12 @@ export function useEditor(b: Board, readOnly = false) {
         cards: board.cards.filter((c) => !gone.has(c.id)),
         lines: board.lines.filter((l) => !gone.has(l.fromCardId || '') && !gone.has(l.toCardId || '')),
       },
-      'Удаление',
+      tr("Удаление"),
     );
     choose([]);
     close();
     const entry = history.past.at(-1);
-    toast(deleted.length === 1 ? 'Карточка удалена' : 'Удалено карточек: ' + deleted.length, () => {
+    toast(deleted.length === 1 ? tr("Карточка удалена") : (tr("Удалено карточек:") + " ") + deleted.length, () => {
       if (history.past.at(-1) === entry) travel();
       else {
         const now = current();
@@ -333,7 +334,7 @@ export function useEditor(b: Board, readOnly = false) {
             !now.lines.some((n) => n.id === l.id) &&
             (gone.has(l.fromCardId || '') || gone.has(l.toCardId || '')),
         );
-        commit({ cards: [...now.cards, ...deleted], lines: [...now.lines, ...restored] }, 'Восстановление');
+        commit({ cards: [...now.cards, ...deleted], lines: [...now.lines, ...restored] }, tr("Восстановление"));
       }
       notify(undefined);
     });
@@ -357,7 +358,7 @@ export function useEditor(b: Board, readOnly = false) {
         if (action === 'pinned') return { ...c, pinned: on, z: on ? z++ : c.z };
         return { ...c, locked: on };
       },
-      { locked: 'Блокировка', collapsed: 'Сворачивание', pinned: 'Закрепление' }[action],
+      { locked: tr("Блокировка"), collapsed: tr("Сворачивание"), pinned: tr("Закрепление") }[action],
       undefined,
       action === 'locked',
     );
@@ -367,7 +368,7 @@ export function useEditor(b: Board, readOnly = false) {
     const all = current().cards,
       sorted = selected.slice().sort(order);
     const base = up ? top(all) : Math.min(...all.map((c) => c.z)) - sorted.length;
-    modify(ids, (c) => ({ ...c, z: base + sorted.findIndex((a) => a.id === c.id) }), 'Порядок карточек');
+    modify(ids, (c) => ({ ...c, z: base + sorted.findIndex((a) => a.id === c.id) }), tr("Порядок карточек"));
   }
   function insert(source: Card[], at?: Context, duplicate = false) {
     if (!source.length) return;
@@ -385,7 +386,7 @@ export function useEditor(b: Board, readOnly = false) {
       .slice()
       .sort(order)
       .map((c, i) => ({ ...copyCard(c), x: c.x + x, y: c.y + y, z: z + i }));
-    commit({ cards: [...board.cards, ...copies] }, duplicate ? 'Дублирование' : 'Вставка');
+    commit({ cards: [...board.cards, ...copies] }, duplicate ? tr("Дублирование") : tr("Вставка"));
     choose(copies.map((c) => c.id));
   }
   function copy(e?: ClipboardEvent) {
@@ -395,7 +396,7 @@ export function useEditor(b: Board, readOnly = false) {
       e.preventDefault();
       e.clipboardData?.setData('text/plain', buffer);
     } else void navigator.clipboard?.writeText(buffer).catch(() => {});
-    toast('Скопировано');
+    toast(tr("Скопировано"));
   }
   function paste(text = buffer, at?: Context) {
     if (!text) return;
@@ -407,7 +408,7 @@ export function useEditor(b: Board, readOnly = false) {
           return;
         }
       } catch {}
-      toast('Не удалось прочитать карточки');
+      toast(tr("Не удалось прочитать карточки"));
       return;
     }
     add(false, at, text);
@@ -415,7 +416,7 @@ export function useEditor(b: Board, readOnly = false) {
   function editCard(c: Card) {
     activate('cursor');
     if (c.locked) {
-      toast('Карточка заблокирована');
+      toast(tr("Карточка заблокирована"));
       return;
     }
     if (c.type === 'media' || c.type === 'file') {
@@ -427,7 +428,7 @@ export function useEditor(b: Board, readOnly = false) {
       const next = item();
       change(
         { ...c, collapsed: false, h: c.collapsed ? c.collapsedH : c.h, items: [...c.items, next] },
-        'Добавление пункта',
+        tr("Добавление пункта"),
       );
       choose([c.id], next.id);
     } else choose([c.id], c.collapsed ? 'title' : 'text');

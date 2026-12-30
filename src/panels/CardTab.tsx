@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { TextColor } from './TextColor';
 import { minimumSize } from '../canvas/canvas-geometry';
 import { fileAction } from '../lib/attachments';
@@ -20,16 +21,16 @@ import type { TextCardData } from '../types/board';
 import { colors } from '../db/seed';
 import { Slider } from '../components/Slider';
 const names = [
-  'Синий',
-  'Оранжевый',
-  'Зелёный',
-  'Фиолетовый',
-  'Жёлтый',
-  'Голубой',
-  'Красный',
-  'Салатовый',
-  'Розовый',
-  'Серый',
+  tr("Синий"),
+  tr("Оранжевый"),
+  tr("Зелёный"),
+  tr("Фиолетовый"),
+  tr("Жёлтый"),
+  tr("Голубой"),
+  tr("Красный"),
+  tr("Салатовый"),
+  tr("Розовый"),
+  tr("Серый"),
 ];
 function NumberBox({
   label,
@@ -71,13 +72,13 @@ function TypeControls({ ed, c }: { ed: Editor; c: TextCardData }) {
   return (
     <div className="hc-options">
       <div className="hc-seg">
-        <Icon title="Жирный" aria-pressed={c.fontWeight >= 600} onClick={() => patch({ fontWeight: c.fontWeight >= 600 ? 400 : 700 })}><Bold /></Icon>
-        <Icon title="Курсив" aria-pressed={!!c.italic} onClick={() => patch({ italic: !c.italic })}><Italic /></Icon>
-        <Icon title="Подчёркнутый" aria-pressed={!!c.underline} onClick={() => patch({ underline: !c.underline })}><Underline /></Icon>
+        <Icon title={tr("Жирный")} aria-pressed={c.fontWeight >= 600} onClick={() => patch({ fontWeight: c.fontWeight >= 600 ? 400 : 700 })}><Bold /></Icon>
+        <Icon title={tr("Курсив")} aria-pressed={!!c.italic} onClick={() => patch({ italic: !c.italic })}><Italic /></Icon>
+        <Icon title={tr("Подчёркнутый")} aria-pressed={!!c.underline} onClick={() => patch({ underline: !c.underline })}><Underline /></Icon>
       </div>
       <div className="hc-row">
         <select
-          aria-label="Шрифт"
+          aria-label={tr("Шрифт")}
           value={c.fontFamily}
           onChange={(e) => patch({ fontFamily: e.target.value as TextCardData['fontFamily'] })}
         >
@@ -94,7 +95,7 @@ function TypeControls({ ed, c }: { ed: Editor; c: TextCardData }) {
           <option value="caveat">Caveat</option>
         </select>
         <NumberBox
-          label="Размер шрифта"
+          label={tr("Размер шрифта")}
           n={c.fontSize}
           min={11}
           max={72}
@@ -104,9 +105,9 @@ function TypeControls({ ed, c }: { ed: Editor; c: TextCardData }) {
         <div className="hc-seg">
           {(
             [
-              ['left', AlignLeft, 'Слева'],
-              ['center', AlignCenter, 'По центру'],
-              ['right', AlignRight, 'Справа'],
+              ['left', AlignLeft, tr("Слева")],
+              ['center', AlignCenter, tr("По центру")],
+              ['right', AlignRight, tr("Справа")],
             ] as const
           ).map(([v, I, title]) => (
             <Icon
@@ -125,7 +126,7 @@ function TypeControls({ ed, c }: { ed: Editor; c: TextCardData }) {
 }
 export function Properties({ ed }: { ed: Editor }) {
   const { selected, patch } = ed;
-  if (!selected.length) return <p>Выбери карточку на холсте</p>;
+  if (!selected.length) return <p>{tr("Выбери карточку на холсте")}</p>;
   const c = selected[0],
     single = selected.length === 1,
     locked = selected.every((a) => a.locked);
@@ -137,7 +138,7 @@ export function Properties({ ed }: { ed: Editor }) {
 
   return (
     <>
-      {!single && <div>Выбрано карточек: {selected.length}</div>}
+      {!single && <div>{tr("Выбрано карточек:")} {selected.length}</div>}
       {single && (c.type === 'media' || c.type === 'file') && (
         <div className="hc-options">
           <div className="hc-row">
@@ -145,15 +146,15 @@ export function Properties({ ed }: { ed: Editor }) {
               <span>{c.name}</span>
             </button>
             {c.type === 'media' && (
-              <Icon title="Открыть" onClick={() => ed.attachments.view(c)}>
+              <Icon title={tr("Открыть")} onClick={() => ed.attachments.view(c)}>
                 <Maximize2 />
               </Icon>
             )}
-            <Icon title="Скачать" onClick={() => fileAction(c, 'download', ed.toast)}>
+            <Icon title={tr("Скачать")} onClick={() => fileAction(c, 'download', ed.toast)}>
               <Download />
             </Icon>
             <Icon
-              title="Заменить файл"
+              title={tr("Заменить файл")}
               disabled={locked}
               onClick={() => ed.attachments.pick(c.type, undefined, c)}
             >
@@ -165,11 +166,11 @@ export function Properties({ ed }: { ed: Editor }) {
               <input
                 className="hc-caption-input"
                 disabled={locked}
-                aria-label="Подпись к медиа"
-                placeholder="Добавить подпись"
+                aria-label={tr("Подпись к медиа")}
+                placeholder={tr("Добавить подпись")}
                 maxLength={255}
                 value={c.caption}
-                onChange={(e) => ed.change({ ...c, caption: e.target.value }, 'Подпись', 'caption' + c.id)}
+                onChange={(e) => ed.change({ ...c, caption: e.target.value }, tr("Подпись"), 'caption' + c.id)}
                 onBlur={end}
               />
               <div className="hc-seg">
@@ -178,9 +179,9 @@ export function Properties({ ed }: { ed: Editor }) {
                     key={f}
                     disabled={locked}
                     aria-pressed={c.fit === f}
-                    onClick={() => ed.change({ ...c, fit: f }, 'Масштаб медиа')}
+                    onClick={() => ed.change({ ...c, fit: f }, tr("Масштаб медиа"))}
                   >
-                    {f === 'contain' ? 'Вписать' : 'Заполнить'}
+                    {f === 'contain' ? tr("Вписать") : tr("Заполнить")}
                   </button>
                 ))}
               </div>
@@ -202,7 +203,7 @@ export function Properties({ ed }: { ed: Editor }) {
                     color === 'gray' ? !a.tinted : a.tinted && a.color === color,
                   )}
                   style={{ background: 'var(--card-' + color + ')' }}
-                  onClick={() => patch({ color, tinted: color !== 'gray' }, 'Цвет')}
+                  onClick={() => patch({ color, tinted: color !== 'gray' }, tr("Цвет"))}
                 />
               ))}
             </div>
@@ -211,36 +212,36 @@ export function Properties({ ed }: { ed: Editor }) {
                   <button
                     key={fill}
                     aria-pressed={selected.every((a) => a.fill === fill)}
-                    onClick={() => patch({ fill }, 'Заливка')}
+                    onClick={() => patch({ fill }, tr("Заливка"))}
                   >
-                    {fill === 'soft' ? 'Мягкая' : 'Плотная'}
+                    {fill === 'soft' ? tr("Мягкая") : tr("Плотная")}
                   </button>
                 ))}
             </div>
             {c.type !== 'text' && <Slider
-              label="Непрозрачность"
+              label={tr("Непрозрачность")}
               min={20}
               max={100}
               step={5}
               value={c.opacity * 100}
-              change={(v) => patch({ opacity: v / 100 }, 'Прозрачность', 'gesture-opacity')}
+              change={(v) => patch({ opacity: v / 100 }, tr("Прозрачность"), 'gesture-opacity')}
               unit="%"
               end={end}
             />}
               <Slider
-                label="Скругление"
+                label={tr("Скругление")}
                 min={0}
                 max={32}
                 value={c.radius}
-                change={(radius) => patch({ radius }, 'Скругление', 'gesture-radius')}
+                change={(radius) => patch({ radius }, tr("Скругление"), 'gesture-radius')}
                 end={end}
               />
             {single && !c.collapsed && (
               <label className="hc-slider hc-scale">
-                Размер
+                {tr("Размер")}
                 <input
                   type="range"
-                  aria-label="Размер"
+                  aria-label={tr("Размер")}
                   min={Math.log(minSize)}
                   max={Math.log(4000)}
                   step="any"
@@ -250,7 +251,7 @@ export function Properties({ ed }: { ed: Editor }) {
                     const scale = Math.exp(+e.target.value) / longest;
                     patch(
                       { w: Math.min(4000, c.w * scale), h: Math.min(4000, c.h * scale) },
-                      'Размер',
+                      tr("Размер"),
                       'gesture-size',
                     );
                   }}
@@ -268,14 +269,14 @@ export function Properties({ ed }: { ed: Editor }) {
       </fieldset>
       <div className="hc-row hc-ops">
         <Icon
-          title={locked ? 'Разблокировать' : 'Заблокировать'}
+          title={locked ? tr("Разблокировать") : tr("Заблокировать")}
           aria-pressed={locked}
           onClick={() => ed.toggle('locked')}
         >
           <Lock />
         </Icon>
         <Icon
-          title={c.pinned ? 'Открепить' : 'Закрепить'}
+          title={c.pinned ? tr("Открепить") : tr("Закрепить")}
           disabled={locked}
           aria-pressed={c.pinned}
           onClick={() => ed.toggle('pinned')}
@@ -284,7 +285,7 @@ export function Properties({ ed }: { ed: Editor }) {
         </Icon>
         {!free && (
           <Icon
-            title={c.collapsed ? 'Развернуть' : 'Свернуть'}
+            title={c.collapsed ? tr("Развернуть") : tr("Свернуть")}
             disabled={locked}
             aria-pressed={c.collapsed}
             onClick={() => ed.toggle('collapsed')}
@@ -292,10 +293,10 @@ export function Properties({ ed }: { ed: Editor }) {
             <ChevronsDownUp />
           </Icon>
         )}
-        <Icon title="Дублировать" onClick={() => ed.insert(selected, undefined, true)}>
+        <Icon title={tr("Дублировать")} onClick={() => ed.insert(selected, undefined, true)}>
           <CopyPlus />
         </Icon>
-        <Icon title="Удалить" disabled={locked} className="hc-red" onClick={() => ed.remove()}>
+        <Icon title={tr("Удалить")} disabled={locked} className="hc-red" onClick={() => ed.remove()}>
           <Trash2 />
         </Icon>
       </div>

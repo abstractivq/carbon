@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { create } from 'zustand';
 import { notify } from './guides';
 
@@ -19,7 +20,7 @@ export function savePlugins(list: Installed[]) {
     usePlugins.setState({ list });
     return true;
   } catch {
-    notify('Не удалось сохранить плагины. Проверь свободное место.');
+    notify(tr("Не удалось сохранить плагины. Проверь свободное место."));
     return false;
   }
 }

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useLayoutEffect, useRef, type ComponentProps } from 'react';
 export function Icon({ title, ...props }: ComponentProps<'button'>) {
   return <button type="button" aria-label={title} title={title} {...props} />;
@@ -5,7 +6,7 @@ export function Icon({ title, ...props }: ComponentProps<'button'>) {
 export function Name({ value, commit }: { value: string; commit: (value: string) => void }) {
   return (
     <input
-      aria-label="Название доски"
+      aria-label={tr("Название доски")}
       autoFocus
       className="hc-name"
       onFocus={(e) => e.target.select()}

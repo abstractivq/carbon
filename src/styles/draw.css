@@ -345,7 +345,7 @@
   color: white;
 }
 
-.hc-card textarea[aria-label="Текст"]:placeholder-shown {
+.hc-card textarea:is([aria-label="Текст"],[aria-label="Text"]):placeholder-shown {
   pointer-events: none;
 }
 .hc-free textarea {

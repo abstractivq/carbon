@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { runPlugin } from '../lib/runPlugin';
 import { usePlugins, useSkipHome } from '../stores/plugins';
 import { useNewBoard } from '../hooks/useNewBoard';
@@ -68,8 +69,8 @@ function SearchBox({ ed }: { ed: Editor }) {
       <Search />
       <input
         autoFocus
-        aria-label="Найти на доске"
-        placeholder="Поиск по доске…"
+        aria-label={tr("Найти на доске")}
+        placeholder={tr("Поиск по доске…")}
         value={query}
         onChange={(e) => {
           set(e.target.value);
@@ -83,12 +84,12 @@ function SearchBox({ ed }: { ed: Editor }) {
         }}
       />
       <small role="status">
-        {term && (!hits.length ? 'Нет совпадений' : index ? index + ' / ' + hits.length : hits.length)}
+        {term && (!hits.length ? tr("Нет совпадений") : index ? index + ' / ' + hits.length : hits.length)}
       </small>
-      <Icon title="Предыдущий результат" disabled={!hits.length} onClick={() => go(index ? index - 2 : -1)}>
+      <Icon title={tr("Предыдущий результат")} disabled={!hits.length} onClick={() => go(index ? index - 2 : -1)}>
         <ChevronUp />
       </Icon>
-      <Icon title="Следующий результат" disabled={!hits.length} onClick={() => go(index)}>
+      <Icon title={tr("Следующий результат")} disabled={!hits.length} onClick={() => go(index)}>
         <ChevronDown />
       </Icon>
       {hits.length > 0 && (
@@ -103,7 +104,7 @@ function SearchBox({ ed }: { ed: Editor }) {
           ))}
         </div>
       )}
-      <Icon title="Закрыть поиск" onClick={ed.close}>
+      <Icon title={tr("Закрыть поиск")} onClick={ed.close}>
         <X />
       </Icon>
     </div>
@@ -115,25 +116,25 @@ function Dock({ ed }: { ed: Editor }) {
     title + (keyName(key, hotkeys) ? ' (' + keyName(key, hotkeys) + ')' : '');
   const cursor = ed.tool === 'cursor';
   return (
-    <div className="hc-dock hc-float" role="toolbar" aria-label="Инструменты">
-      <Icon title={label('Курсор', 'cursor')} aria-pressed={cursor} onClick={() => ed.activate('cursor')}>
+    <div className="hc-dock hc-float" role="toolbar" aria-label={tr("Инструменты")}>
+      <Icon title={label(tr("Курсор"), 'cursor')} aria-pressed={cursor} onClick={() => ed.activate('cursor')}>
         <MousePointer2 />
       </Icon>
-      <Icon title={label('Заметка', 'note')} onClick={() => ed.add()}>
+      <Icon title={label(tr("Заметка"), 'note')} onClick={() => ed.add()}>
         <Plus />
       </Icon>
       <Icon
-        title={label('Текст на холсте', 'text')}
+        title={label(tr("Текст на холсте"), 'text')}
         aria-pressed={ed.tool === 'text'}
         onClick={() => ed.activate(ed.tool === 'text' ? 'cursor' : 'text')}
       >
         <Type />
       </Icon>
-      <Icon title={label('Новый чеклист', 'checklist')} onClick={() => ed.add(true)}>
+      <Icon title={label(tr("Новый чеклист"), 'checklist')} onClick={() => ed.add(true)}>
         <ListChecks />
       </Icon>
       <Icon
-        title={label('Рисовать', 'marker')}
+        title={label(tr("Рисовать"), 'marker')}
         aria-pressed={ed.drawing}
         onClick={() => {
           ed.expand(!ed.drawing);
@@ -142,18 +143,18 @@ function Dock({ ed }: { ed: Editor }) {
       >
         <PenLine />
       </Icon>
-      <Icon title={label('Ссылка на доску', 'link')} onMouseDown={(e) => e.preventDefault()} onClick={() => ed.requestLink()}>
+      <Icon title={label(tr("Ссылка на доску"), 'link')} onMouseDown={(e) => e.preventDefault()} onClick={() => ed.requestLink()}>
         <Link2 />
       </Icon>
-      <Icon title={label('Добавить файл', 'upload')} onClick={() => ed.attachments.pick()}>
+      <Icon title={label(tr("Добавить файл"), 'upload')} onClick={() => ed.attachments.pick()}>
         <Paperclip />
       </Icon>
       <hr />
-      <Icon title={label('Параметры', 'panel')} aria-pressed={ed.panel} onClick={() => ed.expand(!ed.panel)}>
+      <Icon title={label(tr("Параметры"), 'panel')} aria-pressed={ed.panel} onClick={() => ed.expand(!ed.panel)}>
         <SlidersHorizontal />
       </Icon>
       <Icon
-        title={label('Найти на доске', 'find')}
+        title={label(tr("Найти на доске"), 'find')}
         aria-pressed={ed.menu === 'search'}
         onClick={(e) => {
           e.stopPropagation();
@@ -163,17 +164,17 @@ function Dock({ ed }: { ed: Editor }) {
         <Search />
       </Icon>
       <hr />
-      <Icon title={label('Отменить', 'undo')} disabled={!ed.history.past.length} onClick={() => ed.travel()}>
+      <Icon title={label(tr("Отменить"), 'undo')} disabled={!ed.history.past.length} onClick={() => ed.travel()}>
         <Undo2 />
       </Icon>
       <Icon
-        title={label('Повторить', 'redo')}
+        title={label(tr("Повторить"), 'redo')}
         disabled={!ed.history.future.length}
         onClick={() => ed.travel(true)}
       >
         <Redo2 />
       </Icon>
-      <a href="#/settings" aria-label="Настройки" title="Настройки">
+      <a href="#/settings" aria-label={tr("Настройки")} title={tr("Настройки")}>
         <Settings />
       </a>
     </div>
@@ -183,12 +184,12 @@ function BoardSidebar({ current }: { current: string }) {
   const boards = useBoards(s => s.boards);
   const { creating, add } = useNewBoard();
   const [query, search] = useState('');
-  return <nav className="hc-float ext-side" aria-label="Доски">
-    <button onClick={add} disabled={creating}><Plus />Новый холст</button>
-    <a href="#/favorites"><Star />Избранное</a>
-    <a href="#/guides"><BookOpen />Библиотека</a>
-    <a href="#/plugins"><Puzzle />Плагины</a>
-    <input placeholder="Поиск по доскам" aria-label="Поиск по доскам" value={query} onChange={e => search(e.target.value)} />
+  return <nav className="hc-float ext-side" aria-label={tr("Доски")}>
+    <button onClick={add} disabled={creating}><Plus />{tr("Новый холст")}</button>
+    <a href="#/favorites"><Star />{tr("Избранное")}</a>
+    <a href="#/guides"><BookOpen />{tr("Библиотека")}</a>
+    <a href="#/plugins"><Puzzle />{tr("Плагины")}</a>
+    <input placeholder={tr("Поиск по доскам")} aria-label={tr("Поиск по доскам")} value={query} onChange={e => search(e.target.value)} />
     {boards.filter(b => b.title.toLowerCase().includes(query.trim().toLowerCase())).map(b =>
       <a key={b.id} href={'#/board/' + b.id} aria-current={current === b.id ? 'page' : undefined}>
         <FileText /><span>{b.title}</span>
@@ -210,14 +211,14 @@ export function TopBar({ ed, ask, previous }: { ed: Editor; ask: Ask; previous?:
   return (
     <div className="hc-ui" onClick={e => { if (!(e.target as Element).closest('dialog')) open(''); }}>
       <div className="hc-left hc-float">
-        {!skipHome && <a href="#/" aria-label="На главную" title="На главную"><House /></a>}
-        {(sidebar || skipHome) && <Icon title="Список досок" aria-expanded={expanded}
+        {!skipHome && <a href="#/" aria-label={tr("На главную")} title={tr("На главную")}><House /></a>}
+        {(sidebar || skipHome) && <Icon title={tr("Список досок")} aria-expanded={expanded}
           onClick={() => {
             if (sidebar) localStorage.setItem('hc:sidebar-collapsed', String(expanded));
             expandSide(!expanded);
           }}><PanelLeft /></Icon>}
         {previous && (
-          <Icon title={'Назад к «' + previous.title + '»'} onClick={() => { location.hash = '/board/' + previous.id; }}>
+          <Icon title={tr("Назад к «") + previous.title + '»'} onClick={() => { location.hash = '/board/' + previous.id; }}>
             <ArrowLeft />
           </Icon>
         )}
@@ -225,19 +226,19 @@ export function TopBar({ ed, ask, previous }: { ed: Editor; ask: Ask; previous?:
           <Name
             value={b.title}
             commit={(title) => {
-              if (title !== b.title) history.commit({ title }, 'Название доски');
+              if (title !== b.title) history.commit({ title }, tr("Название доски"));
               edit(false);
             }}
           />
         ) : (
-          <button className="hc-boardname" data-saved={status === 'Сохранено ✓'} title="Переименовать · ПКМ — действия с доской"
+          <button className="hc-boardname" data-saved={status === 'saved'} title={tr("Переименовать · ПКМ — действия с доской")}
             onClick={() => edit(true)}
             onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); toggle('board'); }}
             onKeyDown={(e) => { if (e.key === 'ArrowDown') { e.preventDefault(); open('board'); } }}>
             {b.title}
           </button>
         )}
-        {status === 'Не сохранено!' && <span role="alert" title={status} aria-label={status}><AlertCircle className="hc-red" size={15} /></span>}
+        {status === 'failed' && <span role="alert" title={tr("Не сохранено!")} aria-label={tr("Не сохранено!")}><AlertCircle className="hc-red" size={15} /></span>}
       </div>
       {expanded && !menu && <BoardSidebar current={b.id} />}
       <Dock ed={ed} />
@@ -254,26 +255,26 @@ export function TopBar({ ed, ask, previous }: { ed: Editor; ask: Ask; previous?:
       )}
       {menu === 'search' && <SearchBox ed={ed} />}
       {menu === 'board' && (
-        <Menu label="Меню доски" className="hc-board">
+        <Menu label={tr("Меню доски")} className="hc-board">
           <button role="menuitem" onClick={() => edit(true)}>
             <Pencil />
-            Переименовать
+            {tr("Переименовать")}
           </button>
           <button role="menuitem" onClick={() => zoom(0)}>
             <Scan />
-            Вписать всё
+            {tr("Вписать всё")}
           </button>
           <button role="menuitem" onClick={() => zoom(1)}>
             <Plus />
-            Масштаб 100%
+            {tr("Масштаб 100%")}
           </button>
           <button role="menuitem" onClick={e => { e.stopPropagation(); open('graph'); }}>
             <Share2 />
-            Добавить узел графа
+            {tr("Добавить узел графа")}
           </button>
           <button role="menuitem" onClick={() => showBacklinks(true)}>
             <CornerUpLeft />
-            Обратные ссылки
+            {tr("Обратные ссылки")}
           </button>
           {plugins.filter(p => p.enabled && (p.template || p.code)).map(p =>
             <button role="menuitem" key={p.name} onClick={() => void runPlugin(p, ed)}>
@@ -282,26 +283,26 @@ export function TopBar({ ed, ask, previous }: { ed: Editor; ask: Ask; previous?:
           <PublishMenu board={b} />
           <button role="menuitem" onClick={() => newBoard(b)}>
             <CopyPlus />
-            Дублировать
+            {tr("Дублировать")}
           </button>
           <button role="menuitem" onClick={() => exportBoardJson(b)}>
             <Download />
-            Экспорт JSON
+            {tr("Экспорт JSON")}
           </button>
           <button
             role="menuitem"
-            onClick={() => importBoardJson(() => ed.toast('Не удалось открыть файл доски'))}
+            onClick={() => importBoardJson(() => ed.toast(tr("Не удалось открыть файл доски")))}
           >
             <Upload />
-            Импорт JSON
+            {tr("Импорт JSON")}
           </button>
           <button role="menuitem" onClick={() => showModal('help')}>
             <Keyboard />
-            Горячие клавиши
+            {tr("Горячие клавиши")}
           </button>
           <button role="menuitem" className="hc-red" onClick={() => ask(b, 'delete')}>
             <Trash2 />
-            Удалить доску
+            {tr("Удалить доску")}
           </button>
         </Menu>
       )}

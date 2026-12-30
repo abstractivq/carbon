@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { nearestNode } from './graphMotion';
 import { useLayoutEffect, useRef, type PointerEvent } from 'react';
 import { match, normalize } from '../lib/hotkeys';
@@ -344,11 +345,11 @@ export function useDrawTool(ed: Editor, hand: boolean) {
       } else {
         const [a, d] = endpoints(g.line, b.cards);
         const line = { ...g.line, x1: a.x, y1: a.y, x2: d.x, y2: d.y };
-        commit({ lines: [...b.lines, line] }, 'Линия');
+        commit({ lines: [...b.lines, line] }, tr("Линия"));
       }
     } else if (g.stroke && g.distance >= 1.5) {
       const stroke = { ...g.stroke, points: simplify(g.stroke.points, g.stroke.tool === 'pen') };
-      commit({ strokes: [...b.strokes, stroke] }, 'Штрих');
+      commit({ strokes: [...b.strokes, stroke] }, tr("Штрих"));
     } else if (g.hidden?.size) {
       const removed = g.hidden;
       commit(
@@ -356,7 +357,7 @@ export function useDrawTool(ed: Editor, hand: boolean) {
           lines: b.lines.filter((l) => !removed.has(l.id)),
           strokes: b.strokes.filter((s) => !removed.has(s.id)),
         },
-        'Ластик',
+        tr("Ластик"),
       );
     }
     request(true);

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { useBoards } from '../stores/boardStore';
 import { notify } from '../stores/guides';
@@ -13,7 +14,7 @@ export function useNewBoard() {
       location.hash = '/board/' + b.id;
     } catch {
       begin(false);
-      notify('Не удалось создать доску. Проверь свободное место.');
+      notify(tr("Не удалось создать доску. Проверь свободное место."));
     }
   }
 

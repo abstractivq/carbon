@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import type { Board, Publication, Comment } from '../types/board';
 import Dexie, { type Table } from 'dexie';
 
@@ -43,7 +44,7 @@ export async function protectAttachments() {
       });
     });
   } catch (error) {
-    console.warn('Не удалось проверить вложения', error);
+    console.warn(tr("Не удалось проверить вложения"), error);
   }
   await new Promise<void>((ready) => {
     void navigator.locks.request(name, { mode: 'shared' }, () => {

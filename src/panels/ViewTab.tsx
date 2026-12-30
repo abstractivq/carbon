@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { Scan, Check } from 'lucide-react';
 import type { Editor } from '../hooks/useEditor';
 import { background } from '../lib/appearance';
@@ -6,26 +7,26 @@ import { Slider } from '../components/Slider';
 export function View({ ed }: { ed: Editor }) {
   const bg = ed.b.background;
   const change = (patch: Partial<BoardBackground>, key?: string) =>
-    ed.history.commit({ background: { ...ed.history.current().background, ...patch } }, 'Фон холста', key);
+    ed.history.commit({ background: { ...ed.history.current().background, ...patch } }, tr("Фон холста"), key);
   return (
     <>
       <div className="hc-presets">
         {(['dots', 'grid', 'plain', 'noise'] as const).map((kind, i) => (
           <button key={kind} aria-pressed={bg.kind === kind} onClick={() => change({ kind })}>
             <i style={background({ ...bg, kind, step: 16 }, 0.6)} />
-            {['Точки', 'Клетка', 'Чистый', 'Шум'][i]}
+            {[tr("Точки"), tr("Клетка"), tr("Чистый"), tr("Шум")][i]}
           </button>
         ))}
       </div>
       <div className="hc-options">
         <label className="hc-row">
-          Фон
+          {tr("Фон")}
           <input type="color" value={bg.bg} onChange={(e) => change({ bg: e.target.value }, 'bg')} />
         </label>
         {['grid', 'dots'].includes(bg.kind) && (
           <>
             <label className="hc-row">
-              Сетка
+              {tr("Сетка")}
               <input
                 type="color"
                 value={bg.accent}
@@ -33,7 +34,7 @@ export function View({ ed }: { ed: Editor }) {
               />
             </label>
             <Slider
-              label="Шаг"
+              label={tr("Шаг")}
               min={16}
               max={64}
               value={bg.step}
@@ -41,7 +42,7 @@ export function View({ ed }: { ed: Editor }) {
               change={(step) => change({ step }, 'gesture-step')}
             />
             <Slider
-              label="Яркость"
+              label={tr("Яркость")}
               min={0}
               max={20}
               value={bg.opacity * 100}
@@ -55,7 +56,7 @@ export function View({ ed }: { ed: Editor }) {
       <div className="hc-row">
         <button onClick={() => ed.zoom(0)}>
           <Scan />
-          Вписать всё
+          {tr("Вписать всё")}
         </button>
         <button onClick={() => ed.zoom(1)}>100%</button>
       </div>
@@ -64,12 +65,12 @@ export function View({ ed }: { ed: Editor }) {
         aria-pressed={ed.settings.over}
         onClick={() => ed.configure({ over: !ed.settings.over })}
       >
-        Рисовать поверх карточек<i>{ed.settings.over && <Check size={14} />}</i>
+        {tr("Рисовать поверх карточек")}<i>{ed.settings.over && <Check size={14} />}</i>
       </button>
       {(
         [
-          ['grid', 'Привязка к сетке 8 px', ed.setGrid],
-          ['magnet', 'Магнит к краям', ed.setMagnet],
+          ['grid', tr("Привязка к сетке 8 px"), ed.setGrid],
+          ['magnet', tr("Магнит к краям"), ed.setMagnet],
         ] as const
       ).map(([key, title, set]) => (
         <button

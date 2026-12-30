@@ -1,7 +1,8 @@
+import { language, tr } from '../i18n';
 import { useState } from 'react';
 import { ArrowLeft, Palette, MousePointer2, Keyboard, RotateCcw, Check } from 'lucide-react';
-import { changePrefs, defaults, usePrefs } from '../stores/preferences';
-import { update, useBoards } from '../stores/boardStore';
+import { changePrefs, defaults, flushPreferences, usePrefs } from '../stores/preferences';
+import { flushPreviews, save, update, useBoards } from '../stores/boardStore';
 import { background } from '../lib/appearance';
 import { Slider } from '../components/Slider';
 import { Shortcuts } from '../components/Shortcuts';
@@ -9,9 +10,9 @@ import { DataSection } from './DataSection';
 import type { BoardBackground } from '../types/board';
 
 const sections = [
-  ['Внешний вид', Palette],
-  ['Холст и управление', MousePointer2],
-  ['Клавиши', Keyboard],
+  [tr("Внешний вид"), Palette],
+  [tr("Холст и управление"), MousePointer2],
+  [tr("Клавиши"), Keyboard],
 ] as const;
 function Toggle({ title, on, change }: { title: string; on: boolean; change: (v: boolean) => void }) {
   return (
@@ -48,7 +49,7 @@ function Color({ title, value, change }: { title: string; value: string; change:
 function Range(props: Omit<React.ComponentProps<typeof Slider>, 'end'>) {
   return <Slider {...props} end={() => {}} />;
 }
-function Reset({ reset, label = 'Сбросить раздел' }: { reset: () => void; label?: string }) {
+function Reset({ reset, label = tr("Сбросить раздел") }: { reset: () => void; label?: string }) {
   return (
     <button className="pref-reset" onClick={reset}>
       <RotateCcw size={14} />
@@ -57,6 +58,15 @@ function Reset({ reset, label = 'Сбросить раздел' }: { reset: () =
   );
 }
 function Appearance({ boardId }: { boardId?: string }) {
+  async function switchLanguage(next: 'en' | 'ru') {
+    if (next === language) return;
+    flushPreviews();
+    await save();
+    if (useBoards.getState().status !== 'saved') return;
+    flushPreferences();
+    localStorage.setItem('carbon:language', next);
+    location.reload();
+  }
   const p = usePrefs();
   const board = useBoards((s) => s.boards.find((b) => b.id === boardId));
   const bg = board?.background ?? p.background;
@@ -67,19 +77,24 @@ function Appearance({ boardId }: { boardId?: string }) {
   }
   return (
     <>
+      <h3>{language === 'en' ? 'Language' : 'Язык'}</h3>
+      <div className="pref-segment">
+        <button lang="en" aria-pressed={language === 'en'} onClick={() => switchLanguage('en')}>English</button>
+        <button lang="ru" aria-pressed={language === 'ru'} onClick={() => switchLanguage('ru')}>Русский</button>
+      </div>
       <p>
         {board
-          ? 'Фон для доски «' + board.title + '» и новых холстов.'
-          : 'Фон для новых холстов. Открой настройки с доски, чтобы изменить её фон.'}
+          ? tr("Фон для доски «") + board.title + tr("» и новых холстов.")
+          : tr("Фон для новых холстов. Открой настройки с доски, чтобы изменить её фон.")}
       </p>
       <div className="pref-preview" style={background(bg)}>
         <div>
-          Идея<span>Сделать набросок</span>
+          {tr("Идея")}<span>{tr("Сделать набросок")}</span>
         </div>
         <div>
-          План
+          {tr("План")}
           <span>
-            <Check size={12} /> Первый шаг
+            <Check size={12} /> {tr("Первый шаг")}
           </span>
         </div>
       </div>
@@ -87,14 +102,14 @@ function Appearance({ boardId }: { boardId?: string }) {
         {(['dots', 'grid', 'plain', 'noise'] as const).map((kind, i) => (
           <button key={kind} aria-pressed={kind === bg.kind} onClick={() => apply({ kind })}>
             <i style={background({ ...bg, kind, step: 16 })} />
-            {['Точки', 'Клетка', 'Чистый', 'Шум'][i]}
+            {[tr("Точки"), tr("Клетка"), tr("Чистый"), tr("Шум")][i]}
           </button>
         ))}
       </div>
-      <Color title="Цвет холста" value={bg.bg} change={(v) => apply({ bg: v })} />
-      <Color title="Цвет сетки" value={bg.accent} change={(v) => apply({ accent: v })} />
+      <Color title={tr("Цвет холста")} value={bg.bg} change={(v) => apply({ bg: v })} />
+      <Color title={tr("Цвет сетки")} value={bg.accent} change={(v) => apply({ accent: v })} />
       <Range
-        label="Шаг сетки"
+        label={tr("Шаг сетки")}
         value={bg.step}
         min={16}
         max={64}
@@ -102,7 +117,7 @@ function Appearance({ boardId }: { boardId?: string }) {
         change={(step) => apply({ step })}
       />
       <Range
-        label="Яркость сетки"
+        label={tr("Яркость сетки")}
         value={bg.opacity * 100}
         min={0}
         max={20}
@@ -110,28 +125,28 @@ function Appearance({ boardId }: { boardId?: string }) {
         change={(v) => apply({ opacity: v / 100 })}
       />
       <Toggle
-        title="Показывать даты на карточках"
+        title={tr("Показывать даты на карточках")}
         on={p.showDates}
         change={(showDates) => changePrefs({ showDates })}
       />
-      <h3>Тема интерфейса</h3>
+      <h3>{tr("Тема интерфейса")}</h3>
       <div className="pref-segment">
         {(['dark', 'light'] as const).map((theme) => (
           <button key={theme} aria-pressed={p.theme === theme} onClick={() => changePrefs({ theme })}>
-            {theme === 'dark' ? 'Тёмная' : 'Светлая'}
+            {theme === 'dark' ? tr("Тёмная") : tr("Светлая")}
           </button>
         ))}
       </div>
-      <h3>Фон главной</h3>
+      <h3>{tr("Фон главной")}</h3>
       <div className="pref-choice">
         {(['twilight', 'coal', 'dots'] as const).map((home, i) => (
           <button key={home} aria-pressed={home === p.home} onClick={() => changePrefs({ home })}>
             <i className={'pref-' + home} />
-            {['Сумерки', 'Уголь', 'Точки'][i]}
+            {[tr("Сумерки"), tr("Уголь"), tr("Точки")][i]}
           </button>
         ))}
       </div>
-      <p>Этот фон меняется отдельно от фона холста.</p>
+      <p>{tr("Этот фон меняется отдельно от фона холста.")}</p>
       <Reset
         reset={() => {
           apply(defaults.background);
@@ -142,22 +157,22 @@ function Appearance({ boardId }: { boardId?: string }) {
   );
 }
 const controls = {
-  cursor: 'Приближать к курсору',
-  wheelPan: 'Панорама колёсиком',
-  inertia: 'Скольжение камеры',
-  graphSnap: 'Автопривязка линий к узлам графа',
-  magnet: 'Магнит к краям карточек',
-  grid: 'Привязка к сетке 8 px',
-  hint: 'Подсказка на пустой доске',
-  minimap: 'Мини-карта',
+  cursor: tr("Приближать к курсору"),
+  wheelPan: tr("Панорама колёсиком"),
+  inertia: tr("Скольжение камеры"),
+  graphSnap: tr("Автопривязка линий к узлам графа"),
+  magnet: tr("Магнит к краям карточек"),
+  grid: tr("Привязка к сетке 8 px"),
+  hint: tr("Подсказка на пустой доске"),
+  minimap: tr("Мини-карта"),
 };
 function CanvasSettings() {
   const p = usePrefs();
   return (
     <>
-      <h3>Навигация</h3>
+      <h3>{tr("Навигация")}</h3>
       <Range
-        label="Скорость масштаба"
+        label={tr("Скорость масштаба")}
         value={p.speed}
         unit="×"
         min={0.5}
@@ -168,7 +183,7 @@ function CanvasSettings() {
       {(Object.keys(controls) as (keyof typeof controls)[]).map((k) => (
         <Toggle key={k} title={controls[k]} on={p[k]} change={(v) => changePrefs({ [k]: v })} />
       ))}
-      {p.wheelPan && <p>Для масштаба удерживай Ctrl при прокрутке.</p>}
+      {p.wheelPan && <p>{tr("Для масштаба удерживай Ctrl при прокрутке.")}</p>}
       <Reset
         reset={() =>
           changePrefs({
@@ -203,9 +218,9 @@ export function Settings({ back, boardId, backup }: { back: string; boardId?: st
             }}
           >
             <ArrowLeft />
-            Назад
+            {tr("Назад")}
           </a>
-          <h1>Резервные копии</h1>
+          <h1>{tr("Резервные копии")}</h1>
         </header>
         <section className="hc-backup">
           <DataSection />
@@ -228,9 +243,9 @@ export function Settings({ back, boardId, backup }: { back: string; boardId?: st
           }}
         >
           <ArrowLeft />
-          Назад
+          {tr("Назад")}
         </a>
-        <h1>Настройки</h1>
+        <h1>{tr("Настройки")}</h1>
       </header>
       <div className="pref-layout">
         <aside>
@@ -247,7 +262,7 @@ export function Settings({ back, boardId, backup }: { back: string; boardId?: st
               {title}
             </button>
           ))}
-          <a className="hc-backup-link" href="#/backup">Резервные копии</a>
+          <a className="hc-backup-link" href="#/backup">{tr("Резервные копии")}</a>
         </aside>
         <section key={section}>
           <h2>{sections[section][0]}</h2>

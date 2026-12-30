@@ -13,12 +13,19 @@ try {
     try {
       const page = await app.firstWindow({timeout: 30000});
       page.setDefaultTimeout(30000);
-      if (first) await page.getByText('Новый холст', {exact:true}).click();
+      if (first) await page.getByText('New board', {exact:true}).click();
       await page.locator('.hc-boardname').waitFor();
-      assert.equal(await page.locator('.hc-boardname').textContent(), 'Доска 1');
+      assert.equal(await page.locator('.hc-boardname').textContent(), 'Board 1');
+      assert.equal(await page.locator('html').getAttribute('lang'), first ? 'en' : 'ru');
+      await page.getByTitle(first ? 'Settings' : 'Настройки', {exact:true}).click();
+      await page.getByText(first ? 'Русский' : 'English', {exact:true}).click();
+      await page.getByRole('heading', {name:first ? 'Язык' : 'Language', exact:true}).waitFor();
+      await page.getByRole('link',{name:first ? 'Назад' : 'Back', exact:true}).click();
+      await page.locator('.hc-boardname').waitFor();
+      assert.equal(await page.locator('.hc-boardname').textContent(), 'Board 1');
       assert.deepEqual(await page.evaluate(async () => (await fetch('/api/plugins/')).json()), []);
       assert.equal((await fetch(new URL('/api/boards/', page.url()))).status, 403);
     } finally { await app.close(); }
   }
-  console.log('Desktop launch, persistence and API isolation passed');
+  console.log('Desktop launch, language switching, persistence and API isolation passed');
 } finally { rmSync(dir, {recursive:true,force:true}); }

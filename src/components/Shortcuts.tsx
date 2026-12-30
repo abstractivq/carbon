@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { Pencil, RotateCcw, X } from 'lucide-react';
 import { actions, ids, normalize, match, combo, format, type Action } from '../lib/hotkeys';
@@ -12,11 +13,11 @@ function Keys({ action }: { action: Action }) {
         ? format(value)
             .split('+')
             .map((k) => <kbd key={k}>{k}</kbd>)
-        : 'Не назначено'}
+        : tr("Не назначено")}
     </span>
   );
 }
-const groups = ['Холст', 'Карточки', 'Рисование', 'Общее'];
+const groups = [tr("Холст"), tr("Карточки"), tr("Рисование"), tr("Общее")];
 export function Shortcuts({ help = false }: { help?: boolean }) {
   const keys = usePrefs((p) => p.hotkeys);
   const usePan = usePrefs((p) => p.wheelPan);
@@ -31,7 +32,7 @@ export function Shortcuts({ help = false }: { help?: boolean }) {
     if (other) next[other] = null;
     changePrefs({ hotkeys: next });
     ask(undefined);
-    notify(actions[a][1] + ' · ' + (format(key) || 'Не назначено'));
+    notify(actions[a][1] + ' · ' + (format(key) || tr("Не назначено")));
   }
   function propose(a: Action, key: string | null) {
     listen(undefined);
@@ -59,19 +60,19 @@ export function Shortcuts({ help = false }: { help?: boolean }) {
   return (
     <>
       <p>
-        Обычные клавиши не запускают команды при вводе текста.{' '}
-        {help ? '' : 'Esc отменяет запись, Backspace очищает сочетание.'}
+        {tr("Обычные клавиши не запускают команды при вводе текста.")}{' '}
+        {help ? '' : tr("Esc отменяет запись, Backspace очищает сочетание.")}
       </p>
       <input
         className="pref-input"
         type="search"
-        aria-label="Найти действие"
-        placeholder="Найти действие…"
+        aria-label={tr("Найти действие")}
+        placeholder={tr("Найти действие…")}
         value={query}
         onFocus={() => listen(undefined)}
         onChange={(e) => filter(e.target.value)}
       />
-      {!found.length && <p>Действий не найдено</p>}
+      {!found.length && <p>{tr("Действий не найдено")}</p>}
       {groups.map((g) => {
         const rows = found.filter((id) => actions[id][0] === g);
         return rows.length ? (
@@ -81,11 +82,11 @@ export function Shortcuts({ help = false }: { help?: boolean }) {
               <div key={id} className="sc-row">
                 <span>
                   {actions[id][1]}
-                  {keys[id] !== undefined && <i title="Изменено" />}
+                  {keys[id] !== undefined && <i title={tr("Изменено")} />}
                 </span>
                 {record === id ? (
                   <button className="sc-listening" onClick={() => listen(undefined)}>
-                    Нажми комбинацию… <X size={14} />
+                    {tr("Нажми комбинацию…")} <X size={14} />
                   </button>
                 ) : (
                   <>
@@ -94,13 +95,13 @@ export function Shortcuts({ help = false }: { help?: boolean }) {
                       <div>
                         {keys[id] !== undefined && (
                           <Icon
-                            title={'Сбросить · ' + actions[id][1]}
+                            title={(tr("Сбросить ·") + " ") + actions[id][1]}
                             onClick={() => propose(id, actions[id][2])}
                           >
                             <RotateCcw size={15} />
                           </Icon>
                         )}
-                        <Icon title={'Изменить · ' + actions[id][1]} onClick={() => listen(id)}>
+                        <Icon title={(tr("Изменить ·") + " ") + actions[id][1]} onClick={() => listen(id)}>
                           <Pencil size={15} />
                         </Icon>
                       </div>
@@ -113,19 +114,19 @@ export function Shortcuts({ help = false }: { help?: boolean }) {
         ) : null;
       })}
       <p>
-        Тяни пустое место для панорамы. Правая кнопка мыши с перетаскиванием рисует линию.{' '}
-        {usePan ? 'Колесо сдвигает холст, Ctrl + колесо меняет масштаб.' : 'Колесо меняет масштаб.'}
+        {tr("Тяни пустое место для панорамы. Правая кнопка мыши с перетаскиванием рисует линию.")}{' '}
+        {usePan ? tr("Колесо сдвигает холст, Ctrl + колесо меняет масштаб.") : tr("Колесо меняет масштаб.")}
       </p>
       {!help && (
         <button className="pref-reset" onClick={() => confirm(true)}>
-          Сбросить все клавиши
+          {tr("Сбросить все клавиши")}
         </button>
       )}
       {reset && (
-        <Dialog title="Сбросить все клавиши?" close={() => confirm(false)}>
-          <p>Все действия вернутся к исходным сочетаниям.</p>
+        <Dialog title={tr("Сбросить все клавиши?")} close={() => confirm(false)}>
+          <p>{tr("Все действия вернутся к исходным сочетаниям.")}</p>
           <footer>
-            <button onClick={() => confirm(false)}>Отмена</button>
+            <button onClick={() => confirm(false)}>{tr("Отмена")}</button>
             <button
               className="hc-primary"
               onClick={() => {
@@ -133,24 +134,23 @@ export function Shortcuts({ help = false }: { help?: boolean }) {
                 confirm(false);
               }}
             >
-              Сбросить
+              {tr("Сбросить")}
             </button>
           </footer>
         </Dialog>
       )}
       {conflict && (
-        <Dialog title="Комбинация занята" close={() => ask(undefined)}>
+        <Dialog title={tr("Комбинация занята")} close={() => ask(undefined)}>
           <p>
-            {format(conflict.key)} уже используется для действия «{actions[conflict.other][1]}». Убрать эту
-            привязку и назначить сочетание для «{actions[conflict.action][1]}»?
+            {format(conflict.key)} {tr("уже используется для действия «")}{actions[conflict.other][1]}{tr("». Убрать эту привязку и назначить сочетание для «")}{actions[conflict.action][1]}»?
           </p>
           <footer>
-            <button onClick={() => ask(undefined)}>Отмена</button>
+            <button onClick={() => ask(undefined)}>{tr("Отмена")}</button>
             <button
               className="hc-primary"
               onClick={() => bind(conflict.action, conflict.key, conflict.other)}
             >
-              Переназначить
+              {tr("Переназначить")}
             </button>
           </footer>
         </Dialog>
@@ -160,12 +160,12 @@ export function Shortcuts({ help = false }: { help?: boolean }) {
 }
 export function ShortcutDialog() {
   return (
-    <Dialog title="Горячие клавиши" close={() => showModal()}>
+    <Dialog title={tr("Горячие клавиши")} close={() => showModal()}>
       <div className="sc-help">
         <Shortcuts help />
       </div>
       <footer>
-        <button onClick={() => showModal()}>Закрыть</button>
+        <button onClick={() => showModal()}>{tr("Закрыть")}</button>
       </footer>
     </Dialog>
   );
