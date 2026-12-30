@@ -1,0 +1,102 @@
+.extensions {
+  width: min(740px, 91vw);
+  margin: auto;
+  padding: clamp(24px, 7vh, 80px) 0;
+}
+.extensions > a, .extensions p, .ext-form small {
+  color: var(--text-2);
+}
+.ext-head, .ext-row, .ext-empty {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.ext-empty {
+  justify-content: center;
+  flex-direction: column;
+}
+.ext-head {
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+.ext-head h1 {
+  margin: 0 auto 0 0;
+  letter-spacing: -1px;
+}
+.extensions h2 {
+  margin: 36px 0 12px;
+  font-size: 15px;
+}
+.extensions button, .ext-empty button { padding: 3px 10px; }
+.ext-row {
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
+}
+.ext-row > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ext-row p { margin: 3px 0 0; font-size: 13px; }
+.ext-row button[role=switch] {
+  width: 36px;
+  padding: 3px;
+  min-height: 20px;
+  background: var(--border-strong);
+  border-radius: 12px;
+  justify-content: start;
+}
+.ext-row button[role=switch] i {
+  background: var(--text-1);
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  transition: translate .16s;
+}
+.ext-row button[aria-checked=true] { background: var(--text-1); }
+.ext-row button[aria-checked=true] i { translate: 16px; background: var(--surface-1); }
+.ext-form { display: grid; gap: 14px; }
+.ext-form > input, .ext-form textarea, .ext-side input {
+  border-radius: 6px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  padding: 9px;
+  width: 100%;
+}
+.ext-form textarea { margin-top: 8px; min-height: 110px; resize: vertical; }
+.hc-ui .hc-float.ext-side {
+  top: 62px;
+  left: 14px;
+  padding: 8px;
+  max-height: max(130px, calc(100dvh - 208px));
+  width: min(236px, 73vw);
+  flex-direction: column;
+  align-items: stretch;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  z-index: 1;
+}
+.ext-side input { margin: 6px 0; flex: none; }
+.hc-ui .ext-side :is(a,button) {
+  width: 100%;
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 0 9px;
+  justify-content: start;
+}
+.ext-side svg { flex: none; }
+.ext-side span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ext-side a[aria-current] { background: var(--tool-active); }
+.ext-tabs, .ext-search { display: flex; align-items: center; }
+.ext-tabs { gap: 12px; border-bottom: 1px solid var(--border); margin: 20px 0; }
+.ext-tabs button { color: var(--text-2); padding: 10px 0; border-radius: 0; }
+.ext-tabs button[aria-pressed=true] { color: var(--text-1); box-shadow: 0 1px var(--text-1); }
+.ext-tabs button:last-child:not([aria-pressed]) { margin-left: auto; }
+.ext-search { gap: 10px; background: var(--surface-1); padding: 0 12px; border-radius: 8px; margin-bottom: 18px; }
+.ext-search input { width: 100%; height: 38px; outline: none; }
+.ext-search:focus-within { box-shadow: 0 0 0 1px var(--text-3); }
+.ext-help { margin-top: 40px; font-size: 13px; color: var(--text-2); }
+.ext-help summary, .ext-form summary { cursor: pointer; }
+.ext-help pre, .ext-form pre { background: var(--surface-1); border-radius: 6px; padding: 12px; max-height: 28vh; overflow: auto; white-space: pre-wrap; }
+.ext-form { grid-template-columns: minmax(0, 1fr); }
+.ext-form small { line-height: 1.5; }

@@ -1,0 +1,61 @@
+:root {
+  /* поверхности */
+  --bg: #151515; /* фон доски (дефолт) */
+  --bg-home-1: #101010; /* фон главной, верх */
+  --bg-home-2: #101010; /* фон главной, низ */
+  --surface-1: #202020; /* карточка (soft-подложка), панели */
+  --surface-2: #242424; /* поповеры, меню, модалки */
+  --surface-3: #303030; /* hover-плитки, инпуты */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --overlay: rgba(5, 7, 11, 0.65);
+
+  /* текст */
+  --text-1: #f3f3f3;
+  --text-2: #c4c4c4;
+  --text-3: #929292;
+  --text-invert: #151515;
+
+  /* акцент интерфейса */
+  --accent: #ededed; /* кнопка «+ Заметка», выделение, фокус */
+  --accent-hover: #ffffff;
+  --accent-soft: rgba(225, 225, 225, 0.14);
+  --success: #3ecf8e;
+  --warning: #f5c542;
+  --danger: #ff5d5d;
+  --danger-soft: rgba(255, 93, 93, 0.14);
+
+  /* палитра карточек (cardColor) */
+  --card-blue: #4f8dff;
+  --card-violet: #8b6cff;
+  --card-orange: #ff9f43;
+  --card-yellow: #f5c542;
+  --card-green: #3ecf8e;
+  --card-cyan: #35c5e8;
+  --card-red: #ff5d5d;
+  --card-lime: #a6e22e;
+  --card-pink: #ff6fb5;
+  --card-gray: #8a93a6;
+
+  /* геометрия */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --card-radius: 16px;
+
+  /* тени */
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-card-drag: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 24px 80px rgba(0, 0, 0, 0.6);
+
+  /* типографика */
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* движение */
+  --dur-fast: 120ms;
+  --dur-med: 180ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

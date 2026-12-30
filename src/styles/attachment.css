@@ -1,0 +1,224 @@
+.hc-card.hc-attachment:not(.hc-fold) {
+  padding: 0;
+}
+.hc-document {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px 6px;
+  flex: 1;
+}
+.hc-document > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--mark) 15%, transparent);
+  color: var(--mark);
+}
+.hc-document > div {
+  min-width: 0;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+.hc-document b,
+.hc-caption span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.hc-document b,
+.hc-document input {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #eee;
+  margin-bottom: 4px;
+}
+.hc-document input,
+.hc-caption input {
+  border-bottom: 1px solid #bbb;
+}
+.hc-frame {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.hc-frame img,
+.hc-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hc-frame video {
+  background: #121212;
+}
+.hc-play-area {
+  position: absolute;
+  inset: 0;
+}
+.hc-play-area.playing {
+  bottom: min(54px, 40%);
+  cursor: pointer;
+}
+.hc-frame .hc-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #000a;
+  border: 1px solid #fff4;
+  color: white;
+  padding-left: 2px;
+}
+.hc-frame .hc-play:hover:not(:disabled) {
+  background: #000d;
+}
+.hc-caption {
+  padding: 7px 10px 9px;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+.hc-caption-input {
+  padding: 7px 8px;
+  background: #242424;
+  border: 1px solid #393939;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.hc-caption-input:focus {
+  border-color: #bbb;
+}
+.hc-asset-name {
+  min-width: 0;
+  flex: 1;
+  justify-content: start;
+  padding: 0 4px;
+  font-size: 12px;
+}
+.hc-asset-name span,
+.hc-attachment.hc-fold b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hc-attachment.hc-fold b {
+  font-size: 13px;
+}
+.hc-missing,
+.hc-unplayable {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  position: relative;
+  font-size: 12px;
+  pointer-events: none;
+}
+.hc-drop {
+  position: fixed;
+  inset: 12px;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  border: 1px dashed #eee;
+  border-radius: 8px;
+  background: #1119;
+}
+.hc-drop span,
+.hc-view-name {
+  background: #191919;
+  color: #eee;
+  padding: 10px 14px;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+dialog.hc-lightbox[open] {
+  display: grid;
+  place-items: center;
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100dvh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+dialog.hc-lightbox::backdrop {
+  background: rgba(5, 7, 11, 0.88);
+}
+.hc-lightbox img,
+.hc-lightbox video {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  user-select: none;
+  touch-action: none;
+}
+.hc-lightbox img {
+  cursor: grab;
+}
+.hc-lightbox img:active {
+  cursor: grabbing;
+}
+.hc-lightbox video {
+  width: 90vw;
+  height: 85vh;
+}
+.hc-view-buttons {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  display: flex;
+  gap: 6px;
+  color: #eee;
+}
+.hc-view-buttons button {
+  background: #222;
+}
+.hc-view-name {
+  position: absolute;
+  bottom: 10px;
+  max-width: 90vw;
+  font-size: 12px;
+  padding: 5px 10px;
+  pointer-events: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+dialog button.hc-confirm {
+  background: #eee;
+  color: #111;
+  padding: 0 12px;
+}
+dialog button.hc-confirm:hover:not(:disabled) {
+  background: #ccc;
+  color: #111;
+}
+
+.hc-drop span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hc-tools .hc-upload-hint {
+  margin: 8px 8px 5px;
+  padding-top: 10px;
+  border-top: 1px solid #333;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #999;
+}

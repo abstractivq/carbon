@@ -1,0 +1,44 @@
+{
+  "name": "carbon",
+  "version": "0.1.0",
+  "description": "",
+  "scripts": {
+    "dev": "vite --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/caveat": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/lora": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/nunito": "^6.0.1",
+    "@fontsource-variable/oswald": "^6.0.1",
+    "@fontsource-variable/roboto": "^6.0.1",
+    "@fontsource-variable/rubik": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "@fontsource-variable/unbounded": "^6.0.1",
+    "@jaames/iro": "^5.5.2",
+    "@jitl/quickjs-wasmfile-release-sync": "^0.32.0",
+    "dexie": "^4.4.7",
+    "lucide-react": "^1.96.0",
+    "nanoid": "^6.0.2",
+    "quickjs-emscripten-core": "^0.32.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "playwright": "^1.66.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}

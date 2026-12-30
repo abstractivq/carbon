@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="222" viewBox="0 0 320 222">
+  <defs>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0V4" stroke="#151515" stroke-width="1.8"/>
+    </pattern>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="matrix(.98 .18 -.33 .84 0 0)">
+      <circle cx="2" cy="2" r=".9" fill="#aaa"/>
+    </pattern>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#151515" stroke="#ccc" stroke-width="1.5">
+      <path d="M79 69 227 43 244 174 78 198Z"/>
+      <path d="M61 56Q143 61 240 60L230 193 48 183Z"/>
+      <path d="M80 44 251 88 209 207 37 162Z"/>
+    </g>
+    <path d="M87 35Q164 52 254 62L214 173 176 191 42 160Z" fill="#f2f1ec" stroke="#101010" stroke-width="2.6"/>
+    <path d="M87 35Q164 52 254 62L214 173 176 191 42 160Z" fill="url(#grid)"/>
+    <path d="M176 190Q185 181 187 159Q202 170 214 173Z" fill="#c6c6c2" stroke="#181818" stroke-width="1.5"/>
+    <path d="M171 189Q180 180 187 159L176 190Z" fill="url(#hatch)"/>
+    <g stroke="#191919" fill="none">
+      <path d="M68 126C108 104 152 67 132 66C116 64 68 144 99 135C120 128 153 89 148 96C143 103 110 147 133 127C167 98 133 144 161 124" stroke-width="3.3"/>
+      <path d="M74 144Q112 141 145 147" stroke-width="1.9"/>
+      <path d="M86 149Q120 145 136 150" stroke-width=".95"/>
+    </g>
+    <path fill="url(#hatch)" d="m161 124 78-22-9 24Z"/>
+    <g transform="translate(161 124) rotate(-43)" stroke="#141414" stroke-width="2.2">
+      <path d="M0 0 27-11H136Q145-11 145 0T136 11H27Z" fill="#1c1c1c" stroke="#f1f0eb" stroke-width="5"/>
+      <path d="M0 0 27-11H136Q145-11 145 0T136 11H27Z" fill="#f2f1ec"/>
+      <path d="M0 0 11-4 11 4Z" fill="#121212"/>
+      <path d="M27-11 31-4 26 5 27 11M31-4H116M26 5H116" fill="none"/>
+      <path d="M30-3H115V4H27Z" fill="#1b1b1b" stroke="none"/>
+      <path d="M46 0H82" stroke="#eee" stroke-width=".9"/>
+      <path d="M115-11H127V11H115Z" fill="url(#hatch)"/>
+      <path d="M128-8H136Q144-7 141 4L130 6" fill="#262626" stroke="none"/>
+      <path d="M10 3 27 5 27 10Z" fill="url(#hatch)" stroke="none"/>
+    </g>
+    <g fill="none" stroke="#ddd" stroke-width="2.1">
+      <path d="m53 20 9 15M28 37l17 9m-29 17 20-1M265 137l15-8m-14 21 20 3m-28 9 11 11"/>
+    </g>
+  </g>
+</svg>
