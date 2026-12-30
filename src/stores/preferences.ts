@@ -12,6 +12,7 @@ export const defaults = {
   wheelPan: false,
   magnet: true,
   graphSnap: true,
+  objectSnap: true,
   inertia: true,
   grid: false,
   hint: true,
@@ -42,6 +43,7 @@ function validate(value: unknown, base: unknown): boolean {
 }
 export function checkPrefs(p: Preferences) {
   if (p && p.graphSnap === undefined) p.graphSnap = true;
+  if (p && p.objectSnap === undefined) p.objectSnap = p.graphSnap;
   if (p && p.inertia === undefined) p.inertia = true;
   if (p && p.minimap === undefined) p.minimap = false;
   if (

@@ -18,6 +18,14 @@ try {
       assert.equal(await page.locator('.hc-boardname').textContent(), 'Board 1');
       assert.equal(await page.locator('html').getAttribute('lang'), first ? 'en' : 'ru');
       await page.getByTitle(first ? 'Settings' : 'Настройки', {exact:true}).click();
+      await page.getByRole('button', {name: first ? 'Canvas and controls' : 'Холст и управление'}).click();
+      const objects = page.getByRole('switch', {name: first ? 'Snap lines to other objects' : 'Автопривязка линий к другим объектам'});
+      assert.equal(await objects.getAttribute('aria-checked'), String(first));
+      await objects.click();
+      assert.equal(await objects.getAttribute('aria-checked'), String(!first));
+      const graphs = page.getByRole('switch', {name: first ? 'Snap lines to graph nodes' : 'Автопривязка линий к узлам графа'});
+      assert.equal(await graphs.getAttribute('aria-checked'), 'true');
+      await page.getByRole('button', {name: first ? 'Appearance' : 'Внешний вид'}).click();
       await page.getByText(first ? 'Русский' : 'English', {exact:true}).click();
       await page.getByRole('heading', {name:first ? 'Язык' : 'Language', exact:true}).waitFor();
       await page.getByRole('link',{name:first ? 'Назад' : 'Back', exact:true}).click();

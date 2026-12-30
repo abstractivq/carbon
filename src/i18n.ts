@@ -383,6 +383,7 @@ export const english = {
   "Панорама колёсиком": "Scroll to pan",
   "Скольжение камеры": "Camera inertia",
   "Автопривязка линий к узлам графа": "Snap lines to graph nodes",
+  "Автопривязка линий к другим объектам": "Snap lines to other objects",
   "Магнит к краям карточек": "Snap to card edges",
   "Привязка к сетке 8 px": "Snap to 8 px grid",
   "Подсказка на пустой доске": "Show hints on empty boards",

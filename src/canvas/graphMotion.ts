@@ -1,22 +1,47 @@
 import type { Board, Card, TextCardData } from '../types/board';
-import type { Point } from './stroke-geometry';
+import { endpoints, type Point } from './stroke-geometry';
+import { order } from '../lib/appearance';
 
 export function isNode(c: Card): c is TextCardData & { graphNode: true } {
   return c.type === 'text' && !!c.graphNode;
 }
 
-export function nearestNode(board: Board, p: Point, exclude?: string) {
-  let nearest: string | undefined;
-  let limit = 14 + Math.min(42, 14 / board.camera.zoom);
+export function snapPoint(board: Board, p: Point, settings: { graphSnap: boolean; objectSnap: boolean }, exclude?: string) {
+  if (!settings.graphSnap && !settings.objectSnap) return { ...p, card: undefined };
+  const radius = Math.min(42, 14 / board.camera.zoom);
+  let nearest: Card | undefined;
+  let best = radius;
   for (const c of board.cards) {
-    if (!isNode(c) || c.id === exclude) continue;
-    const distance = Math.hypot(c.x + c.w / 2 - p.x, c.y + 10 - p.y);
-    if (distance < limit) {
-      nearest = c.id;
-      limit = distance;
+    if (c.id === exclude) continue;
+    const node = isNode(c);
+    if (node ? !settings.graphSnap : !settings.objectSnap) continue;
+    const d = node
+      ? Math.max(0, Math.hypot(c.x + c.w / 2 - p.x, c.y + 10 - p.y) - 14)
+      : Math.hypot(Math.max(c.x - p.x, 0, p.x - c.x - c.w), Math.max(c.y - p.y, 0, p.y - c.y - c.h));
+    if (d < best || (d === best && nearest && order(c, nearest) >= 0)) {
+      nearest = c;
+      best = d;
     }
   }
-  return nearest;
+  if (nearest || !settings.objectSnap) return { ...p, card: nearest };
+  let point = p;
+  best = Math.min(radius, 7 / board.camera.zoom);
+  function segment(x: number, y: number, u: number, v: number) {
+    if (p.x < Math.min(x,u)-best || p.x > Math.max(x,u)+best ||
+        p.y < Math.min(y,v)-best || p.y > Math.max(y,v)+best) return;
+    const dx = u-x, dy = v-y;
+    const t = Math.max(0, Math.min(1, ((p.x-x)*dx + (p.y-y)*dy) / (dx*dx + dy*dy || 1)));
+    const hit = { x: x + t*dx, y: y + t*dy };
+    const d = Math.hypot(hit.x-p.x, hit.y-p.y);
+    if (d < best) { point = hit; best = d; }
+  }
+  for (const l of board.lines) {
+    const [a,b] = endpoints(l, board.cards);
+    segment(a.x,a.y,b.x,b.y);
+  }
+  for (const { points: s } of board.strokes)
+    for (let i=3; i<s.length; i+=3) segment(s[i-3],s[i-2],s[i],s[i+1]);
+  return { ...point, card: undefined };
 }
 
 export function graphMotion(board: Board, selected: Set<string>) {

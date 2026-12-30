@@ -1,5 +1,5 @@
 import { tr } from '../i18n';
-import { nearestNode } from './graphMotion';
+import { snapPoint, isNode } from './graphMotion';
 import { useLayoutEffect, useRef, type PointerEvent } from 'react';
 import { match, normalize } from '../lib/hotkeys';
 import { prefs, usePrefs } from '../stores/preferences';
@@ -193,7 +193,8 @@ export function useDrawTool(ed: Editor, hand: boolean) {
         ctx.strokeStyle = '#b6a1ed';
         ctx.lineWidth = 2 / b.camera.zoom;
         ctx.beginPath();
-        ctx.arc(end.x, end.y, 14 + 4 / b.camera.zoom, 0, Math.PI * 2);
+        const target = b.cards.find(c => c.id === g.line?.toCardId);
+        ctx.arc(end.x, end.y, target && isNode(target) ? 14 + 4 / b.camera.zoom : 6 / b.camera.zoom, 0, Math.PI * 2);
         ctx.stroke();
       }
     }
@@ -270,16 +271,17 @@ export function useDrawTool(ed: Editor, hand: boolean) {
     if (right) {
       g.origin = t.closest<HTMLElement>('[data-card]')?.dataset.card;
       const { width, color, opacity, arrow } = settings.line;
+      const start = snapPoint(b, p, prefs());
       g.line = {
         id: id(),
         width,
         color,
         opacity,
         arrow,
-        fromCardId: prefs().graphSnap ? nearestNode(b, p) : undefined,
+        fromCardId: start.card?.id,
         createdAt: Date.now(),
-        x1: p.x,
-        y1: p.y,
+        x1: start.x,
+        y1: start.y,
         x2: p.x,
         y2: p.y,
       };
@@ -304,9 +306,10 @@ export function useDrawTool(ed: Editor, hand: boolean) {
     if (!dist) return;
     if (g.line) {
       g.distance = Math.max(g.distance, Math.hypot(p.x - g.start.x, p.y - g.start.y) * b.camera.zoom);
-      g.line.x2 = p.x;
-      g.line.y2 = p.y;
-      g.line.toCardId = prefs().graphSnap ? nearestNode(b, p, g.line.fromCardId) : undefined;
+      const end = snapPoint(b, p, prefs(), g.line.fromCardId);
+      g.line.x2 = end.x;
+      g.line.y2 = end.y;
+      g.line.toCardId = end.card?.id;
     } else if (g.stroke) {
       const speed = (dist * b.camera.zoom) / Math.max(1, e.timeStamp - g.time);
       const pressure =
@@ -326,7 +329,7 @@ export function useDrawTool(ed: Editor, hand: boolean) {
     }
     if (!g || g.pointer !== e.pointerId) return false;
     const events = e.nativeEvent.getCoalescedEvents?.() || [];
-    for (const event of events) sample(g, event);
+    if (!g.line) for (const event of events) sample(g, event);
     sample(g, e.nativeEvent);
     request();
     return true;

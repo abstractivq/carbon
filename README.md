@@ -13,11 +13,22 @@ An infinite canvas for notes, sketches and connected ideas.<br>
 
 </div>
 
-![A travel notebook in carbon with a route, an elevation sketch and a packing list](docs/canvas.png)
+![Typeface design board with a graph, a creative brief and a checklist](docs/canvas.png)
+
+**[▶ Watch the demo · MP4](https://raw.githubusercontent.com/abstractivq/carbon/main/docs/carbon.mp4)**
+
+<details>
+<summary>Play the demo here</summary>
+
+![Watch the demo · MP4](docs/demo.gif)
+
+</details>
 
 ## Start with a blank board
 
 Press **T** to write anywhere. Add a note with **N**, a checklist with **C**, or drop a file on the canvas. Drag with the right mouse button to draw an arrow.
+
+Arrows follow cards as you move them. In **Settings → Canvas and controls**, toggle **Snap lines to graph nodes** and **Snap lines to other objects** independently.
 
 Type `[[` to link another board. Press **G** to place linked boards as movable nodes and explore their connections. **Shift + 1** brings the whole board back into view.
 
