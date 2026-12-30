@@ -8,11 +8,11 @@ const dir = mkdtempSync(join(tmpdir(), 'carbon-desktop-'));
 try {
   for (const first of [true, false]) {
     const app = await _electron.launch({ executablePath: process.env.ELECTRON || '/usr/lib/electron43/electron',
-      args: ['dist/main.cjs'], timeout: 10000,
+      args: process.env.CARBON_PACKAGED ? [] : ['dist/main.cjs'], timeout: 30000,
       env: { ...process.env, XDG_CONFIG_HOME: dir, NOTES_MARKET_DIR: dir } });
     try {
-      const page = await app.firstWindow({timeout: 8000});
-      page.setDefaultTimeout(5000);
+      const page = await app.firstWindow({timeout: 30000});
+      page.setDefaultTimeout(30000);
       if (first) await page.getByText('Новый холст', {exact:true}).click();
       await page.locator('.hc-boardname').waitFor();
       assert.equal(await page.locator('.hc-boardname').textContent(), 'Доска 1');

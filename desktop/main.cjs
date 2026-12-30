@@ -7,7 +7,7 @@ const { market } = require('../server/market');
 
 app.setName('carbon');
 app.setPath('userData', join(app.getPath('appData'), 'carbon'));
-app.setDesktopName('carbon.desktop');
+if (process.platform === 'linux') app.setDesktopName('carbon.desktop');
 const port = 47831;
 const host = '127.0.0.1:' + port;
 const origin = 'http://' + host;

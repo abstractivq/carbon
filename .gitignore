@@ -5,3 +5,4 @@ dist/
 .playwright-cli/
 stress.json
 .env*.local
+release/

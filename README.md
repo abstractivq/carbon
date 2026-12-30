@@ -1,77 +1,60 @@
+<div align="center">
+
+<img src="desktop/icon.png" width="82" alt="">
+
 # carbon
 
-Бесконечная доска для текста, чеклистов, рисунков, связей, медиа и файлов. Работает как отдельное приложение Linux или в браузере. Интерфейс на React и TypeScript, сборка через Vite. Для хранения используются IndexedDB и Dexie.
+An infinite canvas for notes, sketches and connected ideas.<br>
+**Windows & Linux** · Works offline · No account required
 
-## Приложение для Linux
+[**Download for Windows**](https://github.com/abstractivq/carbon/releases/latest/download/carbon-windows-x64.exe)　·　[**Linux .deb**](https://github.com/abstractivq/carbon/releases/latest/download/carbon-linux-x64.deb)　·　[**Linux AppImage**](https://github.com/abstractivq/carbon/releases/latest/download/carbon-linux-x64.AppImage)
 
-Для сборки нужны Node.js 24 или 26 и Electron 43 (в Arch Linux пакет `electron43`). Выполни `npm ci`, затем `npm run desktop:install`. Запускай carbon из меню приложений или командой `~/.local/bin/carbon`. Встроенный сервер слушает только 127.0.0.1 на порту 47831 и закрывается вместе с окном. Библиотека и маркет локальные.
+[По-русски](#установка)　·　[Release notes](https://github.com/abstractivq/carbon/releases)　·　[Report an issue](https://github.com/abstractivq/carbon/issues)
 
-Для переноса досок открой «Настройки → Резервные копии» в браузере, экспортируй данные и импортируй их в приложении. Установленные плагины переносятся отдельно через файлы.
+</div>
 
-## Запуск
+![A travel notebook in carbon with a route, an elevation sketch and a packing list](docs/canvas.png)
 
-Используй Node.js 24 или 26 со встроенным SQLite. В каталоге приложения выполни `npm ci`, затем `npm run dev`. Открой [localhost:5173](http://localhost:5173/). Для проверки типов есть `npm run typecheck`, для сборки — `npm run build`, для локального просмотра сборки — `npm run preview`.
+## Start with a blank board
 
-## Управление
+Press **T** to write anywhere. Add a note with **N**, a checklist with **C**, or drop a file on the canvas. Drag with the right mouse button to draw an arrow.
 
-- При запуске открывается последняя доска. Домик ведёт на главную. Инструменты расположены справа.
-- Нажми G и отметь одну или несколько досок. Для каждой отмеченной доски появится один узел. Чтобы соединить два узла, зажми ПКМ на кружке и протяни линию до второго кружка. ПКМ по узлу → «Добавить ветку» добавляет связанный узел. Тяни за кружок, чтобы перемещать узел. После отпускания мыши узлы плавно перераспределяются. Чтобы перенести группу без изменения её формы, выдели несколько узлов с Shift. Ctrl+Z отменяет перемещение всей группы.
-- Чтобы прикрепить ссылку к тексту, выдели слова в заметке или на холсте и нажми Ctrl+K либо значок цепочки справа. Для отдельной ссылки нажми ПКМ на пустом месте и выбери «Ссылка на доску».
-- Правый клик по проекту на главной открывает меню действий. Создать редактируемую копию публикации можно в её меню «…».
+Type `[[` to link another board. Press **G** to place linked boards as movable nodes and explore their connections. **Shift + 1** brings the whole board back into view.
 
-- «Новый холст» создаёт «Доску 1», «Доску 2» и так далее. Ранее созданные доски сохраняют свои названия. Номер хранится в этом браузере и учитывает существующие названия «Доска N».
-- Для текста нажми T и кликни в пустом месте. Двойной клик по пустому месту ничего не создаёт. N, C и U добавляют заметку, чеклист и вложение.
-- Тяни фон мышью или удерживай пробел. Колесо меняет масштаб от 10% до 400%, 0 возвращает 100%, Shift+1 вписывает всё.
-- В «Настройки» → «Холст и управление» можно отключить скольжение камеры и автопривязку линий к узлам графа. Оба параметра включены по умолчанию. Отключение привязки не разрывает созданные связи. При системном ограничении анимации скольжение и пружинное движение отключены.
-- Shift и клик или рамка выделяют несколько карточек. Удерживай Alt при перетаскивании, чтобы временно отключить привязку к другим карточкам.
-- 1–4 выбирают маркер, ручку, карандаш и ластик. Правая кнопка с протяжкой рисует стрелку без привязки к обычным карточкам. B открывает параметры, Esc закрывает меню или выходит из инструмента.
-- Ctrl+Z и Ctrl+Shift+Z отменяют и повторяют действие. Ctrl+F ищет по доске. Сочетания меняются в настройках.
+## Install
 
-- В заметке или свободном тексте набери `[[`, найди другую доску и нажми Enter. Закончи ввод и нажми на подчёркнутую ссылку. На пустом месте также доступна команда «Ссылка на доску» по правой кнопке. Отдельная ссылка выглядит как узел с подписью. Стрелка у названия доски возвращает на предыдущую доску. ПКМ по названию доски → «Обратные ссылки» показывает, с каких досок сюда можно перейти.
-- Двойной клик по тексту открывает редактор и параметры оформления. Стиль применяется ко всему тексту объекта. Граф и обратные ссылки доступны всегда. Мини-карта включается в «Настройки» → «Холст и управление». Нажми или потяни по карте для навигации.
-- В «Избранном» собраны отмеченные звёздочкой доски и публикации. В библиотеке можно открыть чужую доску из JSON или скопировать опубликованную доску.
+The interface is in Russian. All three builds are for **x86-64** and include Electron.
 
-## Хранение и ограничения
+| Platform | Get started |
+| --- | --- |
+| Windows | Run the [setup wizard](https://github.com/abstractivq/carbon/releases/latest/download/carbon-windows-x64.exe). The installer is unsigned. |
+| Debian / Ubuntu | Open the [.deb package](https://github.com/abstractivq/carbon/releases/latest/download/carbon-linux-x64.deb) with your package manager. |
+| Other Linux | Download the [AppImage](https://github.com/abstractivq/carbon/releases/latest/download/carbon-linux-x64.AppImage), allow execution in file properties and open it. FUSE may be required. |
 
-Полная копия с вложениями доступна через «Настройки» → «Резервные копии». Экспорт отдельной доски сохраняет ссылки на локальные файлы. При смене устройства, профиля браузера, адреса или порта нужна полная копия. Очистка данных сайта удаляет локальные проекты.
+Projects stay on your device. Each desktop installation has a local library and plugin catalog. Exchange boards via JSON and plugins via files. For a full transfer including attachments, use **Настройки → Резервные копии**. Installed plugins need to be transferred separately.
 
-Публикации досок без вложений до 1 МБ доступны всем на одном сервере. Реакции и комментарии локальные. Облачной синхронизации, совместной работы и отдельного установщика нет. Основной сценарий — компьютер с мышью и клавиатурой. На больших досках плавность зависит от браузера, разрешения и видеоускорения. Во время движения возможна временная потеря резкости штрихов. После остановки они перерисовываются в текущем масштабе.
+## Установка
 
-## Нагрузочная проверка
+[Windows](https://github.com/abstractivq/carbon/releases/latest/download/carbon-windows-x64.exe) · [Debian и Ubuntu](https://github.com/abstractivq/carbon/releases/latest/download/carbon-linux-x64.deb) · [Другие дистрибутивы Linux](https://github.com/abstractivq/carbon/releases/latest/download/carbon-linux-x64.AppImage)
 
-Запусти `node scripts/stress.mjs` и импортируй полученный `stress.json` через ПКМ по названию доски → «Импорт JSON» в отдельном профиле. Доска содержит 300 карточек и 1000 штрихов. Для сравнения используй одинаковые размер окна, масштаб и сценарий движения. Проверяй собранную версию через `npm run preview`.
+На Windows запусти установщик. У него нет цифровой подписи. На Debian и Ubuntu открой пакет через менеджер приложений. Для AppImage разреши запуск в свойствах файла.
 
-Для автоматического замера выполни `npm run build`, `npx playwright install chromium --only-shell` и `node scripts/benchmark.mjs`. Скрипт запускает отдельный сервер и временный профиль Chromium.
+Доски хранятся на устройстве. Чтобы перенести проекты из браузера вместе с вложениями, открой **Настройки → Резервные копии**, экспортируй данные и импортируй их в приложении. Плагины перенеси отдельно.
 
-## Вложения
+[Руководство и горячие клавиши](docs/guide.ru.md) · [Сообщить об ошибке](https://github.com/abstractivq/carbon/issues)
 
-При запуске браузер с поддержкой Web Locks удаляет вложения без ссылок в досках и публикациях, когда закрыты остальные вкладки приложения. Для переноса файлов используй полную резервную копию.
+## Build from source
 
-## Пользовательские плагины
+Use Node.js 24 or 26. Run `npm ci`, then `npm run dev` for the browser version or `npm run desktop:build` for the desktop bundle.
 
-Открой [Плагины](http://localhost:5173/#/plugins) на главной. «Из файла» устанавливает дополнение локально. «Опубликовать» открывает выбор файла и форму предварительного просмотра. В маркете можно установить дополнение или снять свою публикацию. Удаление публикации сохраняет установленные копии. Во вкладке «Установленные» можно включать, выключать, скачивать и удалять дополнения.
+To package a release on Linux with Wine, copy `desktop/package.json` into the freshly built `dist/` directory and run:
 
-### Формат команды
-
-Сохрани тело синхронной функции в UTF-8 файле с расширением .js. Имя файла становится названием команды. Запускай её правой кнопкой мыши по названию доски. Для обработки нескольких объектов выдели их перед запуском.
-
-```js
-const tasks = board.selected.map(card => card.title || card.text).filter(Boolean)
-return tasks.length ? { items: tasks.slice(0, 50).map(t => t.slice(0, 200)) } : { message: "Выдели заметки" }
+```sh
+npx electron-builder@26.18.0 --projectDir dist --linux --win --x64 --publish never
 ```
 
-Команда получает название board.title и копии первых 100 выделенных объектов board.selected. Поля каждой записи — type, title, text, x и y. Заголовок ограничен 200 символами, текст 4000. У чеклистов пункты разделены переносом строки. Содержимое вложений не передаётся.
+The installers appear in `release/`. Close carbon before running the packaged Linux smoke test.
 
-- Строка до 4000 символов создаёт заметку.
-- Объект с полем items создаёт чеклист из 1–50 строк до 200 символов каждая.
-- Объект с полем message показывает сообщение до 300 символов.
-
-QuickJS работает в отдельном Web Worker без браузерного DOM, сетевых функций и прямого доступа к хранилищам. Код компилируется при установке и выполняется только по команде. Лимит памяти движка 12 МиБ, время выполнения около 500 мс. Импорт модулей и асинхронные команды не поддерживаются.
-
-Для обмена также подходит .plugin.json с полями format (notes-plugin-v1), name, author и необязательными description, code, sidebar, skipHome, template. В поле code передавай тело функции. Вместо code можно указать шаблон template с подстановками {{дата}} и {{доска}}. Логические флаги sidebar и skipHome добавляют боковую панель и скрывают главное меню. Максимальный размер пакета 64 КиБ.
-
-### Сервер маркета
-
-В режимах npm run dev и npm run preview обработчики /api/plugins и /api/boards используют market.sqlite и boards.sqlite в ~/.local/share/zametki/. Переменная NOTES_MARKET_DIR меняет каталог. Одна установка сервера обслуживает общий каталог. Файлов dist без серверного обработчика для маркета недостаточно.
-
-Публикации включают исходный код и указанные автором данные. Не публикуй секреты. Право удаления привязано к cookie браузера автора. После очистки cookie оно теряется. Имена авторов не подтверждены. Для открытого интернет-сервиса потребуются отдельное развёртывание, аутентификация и модерация. Установленные дополнения хранятся локально и в резервную копию досок не входят.
+```sh
+CARBON_PACKAGED=1 ELECTRON="$PWD/release/linux-unpacked/carbon" node desktop/test.mjs
+```

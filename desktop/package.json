@@ -1,0 +1,17 @@
+{
+  "name": "carbon",
+  "version": "0.1.0",
+  "description": "A local canvas for connected notes and sketches",
+  "author": "abstractivq <375575876+abstractivq@users.noreply.github.com>",
+  "homepage": "https://github.com/abstractivq/carbon",
+  "main": "main.cjs",
+  "build": {
+    "appId": "io.github.abstractivq.carbon",
+    "electronVersion": "43.10.1",
+    "directories": { "output": "../release", "buildResources": "../desktop" },
+    "icon": "icon.png",
+    "win": { "target": "nsis", "artifactName": "carbon-windows-x64.exe" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "linux": { "target": ["AppImage", "deb"], "category": "Office", "artifactName": "carbon-linux-x64.${ext}" }
+  }
+}
